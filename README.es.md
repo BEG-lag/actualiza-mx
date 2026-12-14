@@ -15,6 +15,13 @@
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-eceee6?labelColor=0a0c10" /></a>
 </p>
 
+<!-- demo:start -->
+<p align="center">
+  <img src="assets/demo.gif" alt="Grabación de la app en vivo: una contribución federal de $10,000.00 que venció el 17 de febrero de 2025 y se paga el 14 de diciembre de 2026 da $14,880 a pagar, con el factor del INPC 1.0710 (CFF art. 17-A), 22 meses de recargos que suman 38.94% (CFF art. 21 y la Ley de Ingresos de cada año) y el desglose renglón por renglón; después, una multa de 100 UMA al 10 de marzo de 2026 equivale a $11,731.00 a $117.31 diarios." width="100%">
+</p>
+<p align="center"><sub>Grabación real de <a href="https://beg-lag.github.io/actualiza-mx/">la app en vivo</a> con <a href="scripts/demo.ts"><code>scripts/demo.ts</code></a>. <a href="assets/demo.mp4">Versión MP4</a>.</sub></p>
+<!-- demo:end -->
+
 # actualiza-mx
 
 **Aritmética fiscal y legal mexicana, exacta y probada.** Una biblioteca de TypeScript y una calculadora web estática que:
@@ -191,6 +198,7 @@ npm install
 npm run check         # tipos + lint + revisión de guiones largos + pruebas con cobertura + build
 npm run test:watch
 npm run data:update   # renueva la copia de indicadores-mx
+npm run demo          # vuelve a grabar assets/demo.gif y demo.mp4 del sitio en vivo (requiere Chrome y ffmpeg)
 ```
 
 - **Pruebas** ([`test/`](test)): casos resueltos a mano para cada fórmula, casos límite (meses que no tienen el día, bisiestos, factor menor a 1, INPC no publicado, tope de cinco años, cambio de tasa), el lector de la API y el estado de la URL. CI exige umbrales de cobertura.

@@ -15,6 +15,13 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-eceee6?labelColor=0a0c10" /></a>
 </p>
 
+<!-- demo:start -->
+<p align="center">
+  <img src="assets/demo.gif" alt="Recording of the live app: a federal tax of $10,000.00 due on 17 February 2025 and paid on 14 December 2026 comes to $14,880 to pay, with the INPC factor 1.0710 (CFF art. 17-A), 22 months of surcharges adding up to 38.94% (CFF art. 21 and each year's Ley de Ingresos) and the breakdown line by line; then a fine of 100 UMA on 10 March 2026 converts to $11,731.00 at $117.31 a day." width="100%">
+</p>
+<p align="center"><sub>Real recording of <a href="https://beg-lag.github.io/actualiza-mx/">the live app</a> made with <a href="scripts/demo.ts"><code>scripts/demo.ts</code></a>. <a href="assets/demo.mp4">MP4 version</a>.</sub></p>
+<!-- demo:end -->
+
 # actualiza-mx
 
 **Mexican tax and legal arithmetic, exact and tested.** A TypeScript library plus a static web calculator that:
@@ -191,6 +198,7 @@ npm install
 npm run check         # types + lint + em-dash check + tests with coverage + build
 npm run test:watch
 npm run data:update   # refresh the copy from indicadores-mx
+npm run demo          # re-record assets/demo.gif and demo.mp4 from the live site (needs Chrome and ffmpeg)
 ```
 
 - **Tests** ([`test/`](test)): hand-worked cases for every formula, edge cases (months without the day, leap years, factor below 1, unpublished INPC, five-year cap, rate changes), the API reader, the sources page and the URL state. CI enforces coverage thresholds.

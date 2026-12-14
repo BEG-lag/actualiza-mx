@@ -60,7 +60,8 @@
     "readme:sync": "node scripts/readme-example.ts --write",
     "check:dashes": "node scripts/check-dashes.ts",
     "prepare": "tsc -p tsconfig.build.json",
-    "data:update": "node scripts/update-data.ts"
+    "data:update": "node scripts/update-data.ts",
+    "demo": "node scripts/demo.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -71,7 +72,7 @@
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
-    "playwright-core": "^1.65.1",
+    "playwright-core": "^1.66.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.3.8",
