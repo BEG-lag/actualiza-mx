@@ -191,7 +191,7 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
                         ? `${m.anio} (${t(locale, 'act.manualTag')})`
                         : m.origen === 'mensual'
                           ? `SHCP ${m.desde.slice(0, 7)}`
-                          : `${m.anio} · ${m.tasaLif ?? ''}% × 1.5`,
+                          : `${m.anio}: ${m.tasaLif ?? ''}%`,
                     ),
                     h('td', { class: 'num' }, `${m.tasaMora}%`),
                   ),

@@ -1180,3 +1180,9 @@ details.more[open] > summary {
 .facts dd a {
   overflow-wrap: anywhere;
 }
+
+/* Month-by-month table: dates stay on one line; the box scrolls sideways on narrow phones. */
+.tax-table td,
+.tax-table th {
+  white-space: nowrap;
+}
