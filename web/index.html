@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Actualización, recargos, interés legal y multas en UMA · actualiza-mx</title>
+    <meta
+      name="description"
+      content="Calcula la actualización y los recargos de contribuciones federales (arts. 17-A y 21 del CFF), el interés legal civil y mercantil y el valor en pesos de multas en UMA o salario mínimo. Con el INPC y la UMA del DOF. Gratis, sin registro."
+    />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="actualiza-mx · Actualización, recargos, interés legal y multas" />
+    <meta property="og:description" content="Cada número con su fórmula, su artículo y el valor oficial del DOF que usa." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beg-lag.github.io/actualiza-mx/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <a class="skip" href="#result" data-i18n="nav.skip">Saltar al resultado</a>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="actualiza-mx">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>actualiza<span class="brand-dim">-mx</span></span>
+      </a>
+      <a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="./pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34" /><img class="pvk-iso" src="./pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24" /></a>
+      <nav class="topnav">
+        <button type="button" class="lang" id="lang" data-i18n-attr="aria-label:lang.label" aria-label="Cambiar idioma">
+          <span data-i18n="lang.switch">English</span>
+        </button>
+        <a class="ghost" href="https://github.com/BEG-lag/actualiza-mx" rel="noopener">
+          <span data-i18n="nav.source">Código</span> ↗
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker" data-i18n="hero.kicker">CFF arts. 17-A y 21 · CCF 2395 · CCo 362 · UMA</p>
+        <h1>
+          <span data-i18n="hero.title.a">Cuánto vale hoy,</span>
+          <em data-i18n="hero.title.b">con fundamento.</em>
+        </h1>
+        <p class="lead" data-i18n="hero.lead">
+          Actualización y recargos de contribuciones federales, interés legal civil y mercantil, y multas en UMA o
+          salario mínimo convertidas a pesos de cualquier fecha. Con el INPC, la UMA y el salario mínimo publicados en
+          el DOF. El cálculo ocurre en tu navegador.
+        </p>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Calculadora" data-i18n-attr="aria-label:tabs.label">
+        <button type="button" role="tab" id="tab-act" aria-controls="form-act" data-tab="act" data-i18n="tab.act">Actualización y recargos</button>
+        <button type="button" role="tab" id="tab-int" aria-controls="form-int" data-tab="int" data-i18n="tab.int">Interés legal</button>
+        <button type="button" role="tab" id="tab-mul" aria-controls="form-mul" data-tab="mul" data-i18n="tab.mul">Multas en UMA</button>
+      </div>
+
+      <div class="layout">
+        <form id="form" class="panel form" novalidate autocomplete="off">
+          <p class="example-note" id="example-note">
+            <span data-i18n="form.example">Datos de ejemplo. Cámbialos por los tuyos.</span>
+            <button type="button" class="link" id="reset" data-i18n="form.reset">Limpiar</button>
+          </p>
+
+          <!-- Actualización y recargos -->
+          <div id="form-act" class="tabpanel" role="tabpanel" aria-labelledby="tab-act">
+            <fieldset>
+              <legend data-i18n="act.legend">Contribución omitida</legend>
+              <label class="field">
+                <span data-i18n="act.monto">Monto histórico de la contribución</span>
+                <span class="money-input">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" inputmode="decimal" name="monto" id="monto" />
+                </span>
+              </label>
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="act.venc">Fecha en que debió pagarse</span>
+                  <input type="date" name="venc" id="venc" min="2003-02-01" max="2100-12-31" aria-describedby="venc-hint" />
+                </label>
+                <label class="field">
+                  <span data-i18n="act.pago">Fecha de pago</span>
+                  <input type="date" name="pago" id="pago" min="2003-02-01" max="2100-12-31" />
+                </label>
+              </div>
+              <p class="hint" id="venc-hint" data-i18n="act.venc.hint">El último día del plazo legal. Si cae en día inhábil, el plazo se corre al siguiente día hábil (art. 12 del CFF).</p>
+            </fieldset>
+            <details class="more">
+              <summary data-i18n="act.options">Opciones</summary>
+              <div class="stack">
+                <label class="check">
+                  <input type="checkbox" name="rec" id="rec" />
+                  <span data-i18n="act.rec">Calcular recargos (art. 21)</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="tope" id="tope" />
+                  <span data-i18n="act.tope">Limitar los recargos a cinco años (quítalo en los casos del art. 67)</span>
+                </label>
+                <label class="field">
+                  <span data-i18n="act.manual">Tasa mensual de mora para años sin dato (%)</span>
+                  <input type="text" inputmode="decimal" name="manual" id="manual" aria-describedby="manual-hint" />
+                  <small class="hint" id="manual-hint" data-i18n="act.manual.hint">Ya incrementada en 50%. Sólo se usa en los años que la tabla marca como [BRECHA DE DATO].</small>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <!-- Interés legal -->
+          <div id="form-int" class="tabpanel" role="tabpanel" aria-labelledby="tab-int" hidden>
+            <fieldset>
+              <legend data-i18n="int.legend">Deuda</legend>
+              <label class="field">
+                <span data-i18n="int.capital">Capital adeudado</span>
+                <span class="money-input">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" inputmode="decimal" name="capital" id="capital" />
+                </span>
+              </label>
+              <div class="segmented" role="radiogroup" aria-labelledby="tipo-label">
+                <span class="seg-label" id="tipo-label" data-i18n="int.tipo">Tipo de obligación</span>
+                <label><input type="radio" name="tipo" value="civil" /><span data-i18n="int.civil">Civil · 9%</span></label>
+                <label><input type="radio" name="tipo" value="mercantil" /><span data-i18n="int.mercantil">Mercantil · 6%</span></label>
+              </div>
+              <div class="grid-2 spaced">
+                <label class="field">
+                  <span data-i18n="int.desde">Vencimiento (desde el día siguiente)</span>
+                  <input type="date" name="desde" id="desde" min="1900-01-01" max="2100-12-31" />
+                </label>
+                <label class="field">
+                  <span data-i18n="int.hasta">Hasta (incluido)</span>
+                  <input type="date" name="hasta" id="hasta" min="1900-01-01" max="2100-12-31" />
+                </label>
+              </div>
+            </fieldset>
+            <details class="more">
+              <summary data-i18n="int.options">Opciones</summary>
+              <div class="segmented" role="radiogroup" aria-labelledby="base-label">
+                <span class="seg-label" id="base-label" data-i18n="int.base">Días del año</span>
+                <label><input type="radio" name="base" value="365" /><span>365</span></label>
+                <label><input type="radio" name="base" value="360" /><span>360</span></label>
+              </div>
+            </details>
+          </div>
+
+          <!-- Multas -->
+          <div id="form-mul" class="tabpanel" role="tabpanel" aria-labelledby="tab-mul" hidden>
+            <fieldset>
+              <legend data-i18n="mul.legend">Multa</legend>
+              <div class="grid-2">
+                <label class="field">
+                  <span data-i18n="mul.cantidad">Cantidad</span>
+                  <input type="text" inputmode="decimal" name="cantidad" id="cantidad" />
+                </label>
+                <label class="field">
+                  <span data-i18n="mul.fecha">Fecha del valor</span>
+                  <input type="date" name="fecha" id="fecha" min="1993-01-01" max="2100-12-31" aria-describedby="fecha-hint" />
+                </label>
+              </div>
+              <p class="hint" id="fecha-hint" data-i18n="mul.fecha.hint">Por ejemplo, la de la infracción o la de la resolución: depende de la norma.</p>
+              <label class="field">
+                <span data-i18n="mul.unidad">Expresada en</span>
+                <select name="unidad" id="unidad">
+                  <option value="auto" data-i18n="mul.auto">UMA desde 2016, salario mínimo antes</option>
+                  <option value="uma" data-i18n="mul.uma">UMA</option>
+                  <option value="salario-minimo" data-i18n="mul.sm">Días de salario mínimo</option>
+                </select>
+              </label>
+              <label class="field spaced">
+                <span data-i18n="mul.zona">Zona del salario mínimo</span>
+                <select name="zona" id="zona">
+                  <option value="general" data-i18n="zona.general">General (antes de oct. 2015, área A, Distrito Federal)</option>
+                  <option value="zlfn" data-i18n="zona.zlfn">Zona Libre de la Frontera Norte (desde 2019)</option>
+                  <option value="a" data-i18n="zona.a">Área A (hasta sept. 2015)</option>
+                  <option value="b" data-i18n="zona.b">Área B (hasta sept. 2015)</option>
+                  <option value="c" data-i18n="zona.c">Área C (hasta nov. 2012)</option>
+                </select>
+              </label>
+            </fieldset>
+          </div>
+
+          <p class="error" id="error" role="alert" hidden></p>
+          <p class="data-status hint" id="data-status"></p>
+        </form>
+
+        <section id="result" class="panel result" aria-labelledby="result-title" tabindex="-1">
+          <h2 id="result-title" class="visually-hidden" data-i18n="result.title">Resultado</h2>
+          <p id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+          <div id="result-body"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title" data-i18n="footer.sources">Fuentes</p>
+          <ul class="sources" id="sources"></ul>
+        </div>
+        <div>
+          <p class="footer-title" data-i18n="footer.author">Hecho por</p>
+          <p>
+            <a href="https://pivotek.mx" rel="noopener">Benjamín Esponda García</a>
+          </p>
+          <p class="muted" data-i18n="footer.role">Abogado corporativo en la Ciudad de México que construye con IA.</p>
+          <p class="muted"><span data-i18n="footer.license">Código abierto bajo licencia MIT.</span> <span data-i18n="footer.privacy">Sin cookies, sin analítica, sin servidor.</span></p>
+          <p class="muted"><span data-i18n="footer.cc">¿Eres abogado? Con Criterio trae esto y más para tu práctica:</span> <a href="https://concriterio.mx" rel="noopener">concriterio.mx</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

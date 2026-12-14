@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { DATASET, datasetFromApi, inpcOf, lastInpcMonth, seriesFromApi, valueOn } from '../src/index.ts';
+
+/** Shape of a v1/{series}/all.json file of indicadores-mx, as served. */
+const API_INPC = {
+  series: 'inpc',
+  name: { es: 'INPC', en: 'INPC' },
+  count: 2,
+  observations: [
+    {
+      date: '2026-12',
+      value: 149.001,
+      source: { origin: 'dof', dof_date: '2027-01-09', url: 'https://dof.gob.mx/x', checked: true },
+    },
+    { date: '2003-01', value: 53.525440675316, source: { origin: 'inegi', checked: false } },
+  ],
+};
+
+describe('indicadores-mx API files', () => {
+  it('reads an all.json file, sorts it and keeps the source', () => {
+    const s = seriesFromApi('inpc', API_INPC);
+    expect(s.observations.map((o) => o.date)).toEqual(['2003-01', '2026-12']);
+    expect(s.observations[1]).toEqual({ date: '2026-12', value: '149.001', dofDate: '2027-01-09', url: 'https://dof.gob.mx/x' });
+    expect(s.observations[0]).toEqual({ date: '2003-01', value: '53.525440675316' });
+  });
+
+  it('keeps valid_to of wage series', () => {
+    const s = seriesFromApi('uma-diaria', {
+      series: 'uma-diaria',
+      observations: [{ date: '2026-02-01', value: 117.31, valid_to: '2027-01-31', source: {} }],
+    });
+    expect(s.observations[0]?.validTo).toBe('2027-01-31');
+  });
+
+  it('rejects files with another shape', () => {
+    expect(() => seriesFromApi('inpc', null)).toThrow(TypeError);
+    expect(() => seriesFromApi('inpc', { series: 'udis', observations: [] })).toThrow(TypeError);
+    expect(() => seriesFromApi('inpc', { series: 'inpc', observations: [1] })).toThrow(TypeError);
+    expect(() => seriesFromApi('inpc', { series: 'inpc', observations: [{ date: '2026', value: 1 }] })).toThrow(TypeError);
+    expect(() => seriesFromApi('inpc', { series: 'inpc', observations: [{ date: '2026-01', value: -1 }] })).toThrow(TypeError);
+  });
+
+  it('a shorter download never replaces the bundled snapshot', () => {
+    const d = datasetFromApi({ inpc: API_INPC });
+    expect(d.inpc).toBe(DATASET.inpc);
+    const longer = {
+      series: 'inpc',
+      observations: [
+        ...DATASET.inpc.observations.map((o) => ({ date: o.date, value: Number(o.value) })),
+        { date: '2026-12', value: 149.001 },
+      ],
+    };
+    const fresh = datasetFromApi({ inpc: longer });
+    expect(lastInpcMonth(fresh.inpc)).toBe('2026-12');
+    expect(fresh['uma-diaria']).toBe(DATASET['uma-diaria']);
+  });
+
+  it('looks up values in force and INPC months', () => {
+    expect(valueOn(DATASET['uma-diaria'], '2016-01-27')).toBeNull();
+    expect(valueOn(DATASET['uma-diaria'], '2099-01-01')?.value).toBe('117.31');
+    expect(valueOn(DATASET['salario-minimo-area-c'], '2013-01-01')).toBeNull();
+    expect(inpcOf(DATASET.inpc, '2002-12')).toBeNull();
+    expect(inpcOf(DATASET.inpc, '2026-11')?.value).toBe('148.176');
+    expect(lastInpcMonth({ id: 'inpc', observations: [] })).toBe('');
+  });
+});

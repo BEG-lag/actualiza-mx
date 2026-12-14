@@ -1,0 +1,80 @@
+{
+  "name": "actualiza-mx",
+  "version": "1.0.0",
+  "description": "Mexican tax and legal arithmetic, exact and tested: inflation adjustment and surcharges on late federal taxes (CFF arts. 17-A and 21), legal interest (civil 9%, commercial 6%) and fines in UMA or minimum wages converted to pesos of any date. Data from indicadores-mx.",
+  "keywords": [
+    "mexico",
+    "sat",
+    "cff",
+    "actualizacion",
+    "recargos",
+    "inpc",
+    "uma",
+    "salario-minimo",
+    "interes-legal",
+    "multas",
+    "calculator"
+  ],
+  "homepage": "https://beg-lag.github.io/actualiza-mx/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BEG-lag/actualiza-mx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BEG-lag/actualiza-mx/issues"
+  },
+  "license": "MIT",
+  "author": "Benjamín Esponda García (https://pivotek.mx)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "build": "npm run build:lib && npm run build:web",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:web": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "example": "node scripts/readme-example.ts",
+    "check": "npm run typecheck && npm run lint && npm run check:dashes && npm run coverage && npm run build",
+    "readme:sync": "node scripts/readme-example.ts --write",
+    "check:dashes": "node scripts/check-dashes.ts",
+    "prepare": "tsc -p tsconfig.build.json",
+    "data:update": "node scripts/update-data.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

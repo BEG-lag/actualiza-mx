@@ -1,0 +1,212 @@
+<p align="center">
+  <a href="https://pivotek.mx"><img src="assets/pivotek-logo.svg" alt="PIVOTEK" width="200"></a>
+</p>
+
+<p align="right"><a href="README.md">English</a> · <strong>Español</strong></p>
+
+<p align="center">
+  <img src="assets/banner.svg" alt="actualiza-mx: actualización y recargos de contribuciones federales, interés legal y multas en UMA. Un recibo muestra $10,000.00 que debieron pagarse el 2025-02-17, el factor del INPC 1.0710, recargos de 38.94% y un total de $14,880 al 2026-12-14." width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/BEG-lag/actualiza-mx/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BEG-lag/actualiza-mx/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="Cero dependencias en tiempo de ejecución" src="https://img.shields.io/badge/runtime%20deps-0-cfff45?labelColor=0a0c10" />
+  <img alt="TypeScript estricto" src="https://img.shields.io/badge/TypeScript-strict-7fd8ff?labelColor=0a0c10" />
+  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-eceee6?labelColor=0a0c10" /></a>
+</p>
+
+# actualiza-mx
+
+**Aritmética fiscal y legal mexicana, exacta y probada.** Una biblioteca de TypeScript y una calculadora web estática que:
+
+1. **Actualizan y calculan recargos** de contribuciones federales pagadas tarde (Código Fiscal de la Federación, arts. 17-A, 20 y 21): factor del INPC del mes anterior al más reciente entre el del mes anterior al más antiguo, y tasa de recargos mensual de cada año según su Ley de Ingresos de la Federación (de 2003 a 2027, cada una cotejada con el DOF).
+2. **Calculan el interés legal** simple entre dos fechas: civil al 9% anual (Código Civil Federal, art. 2395) y mercantil al 6% anual (Código de Comercio, art. 362).
+3. **Convierten multas** expresadas en UMA o en días de salario mínimo a pesos de cualquier fecha: UMA desde el 28 de enero de 2016 y salario mínimo antes (desde 1993, por área geográfica).
+
+- **Exacta al centavo.** Sin punto flotante: fracciones exactas sobre `BigInt`, con el factor truncado al diezmilésimo como pide el art. 17-A y el redondeo de cada renglón documentado.
+- **Datos oficiales con su fuente.** El INPC, la UMA y el salario mínimo vienen de [indicadores-mx](https://github.com/BEG-lag/indicadores-mx), que lee cada valor del Diario Oficial de la Federación y lo liga a su nota. Las tasas de recargos están en un archivo de datos con la Ley de Ingresos de cada año.
+- **Honesta con lo que falta.** Lo que no se pudo confirmar en el texto oficial está marcado **[BRECHA DE DATO]** y la calculadora lo pide en vez de inventarlo; las interpretaciones por omisión se marcan **[SUPUESTO]**.
+- **Privada.** La calculadora corre completa en el navegador, funciona sin conexión y las ligas para compartir sólo llevan fechas y números.
+
+**Pruébala:** https://beg-lag.github.io/actualiza-mx/ (la interfaz en español tiene botón para inglés).
+
+## Contenido
+
+- [Inicio rápido](#inicio-rápido)
+- [Ejemplos resueltos a mano](#ejemplos-resueltos-a-mano)
+- [Fórmulas y fundamento](#fórmulas-y-fundamento)
+- [Interpretaciones por omisión que hay que validar](#interpretaciones-por-omisión-que-hay-que-validar)
+- [Datos oficiales](#datos-oficiales)
+- [Limitaciones](#limitaciones)
+- [Desarrollo](#desarrollo)
+- [Aviso](#aviso)
+- [Autor](#autor)
+
+## Inicio rápido
+
+### Biblioteca
+
+Todavía no está publicada en npm. Se instala desde GitHub (se compila al instalar):
+
+```bash
+npm install github:BEG-lag/actualiza-mx
+```
+
+```ts
+import { calcularActualizacion, calcularInteresLegal, convertirMulta } from 'actualiza-mx';
+
+// 1. Actualización y recargos (CFF arts. 17-A y 21)
+const r = calcularActualizacion({
+  monto: '10000',
+  fechaVencimiento: '2025-02-17', // último día del plazo
+  fechaPago: '2026-12-14',
+});
+r.factor;                    // '1.0710'  (INPC 2026-11 148.176 ÷ INPC 2025-01 138.343)
+r.actualizacion.formatted;   // '$710.00'
+r.recargos?.meses;           // 22
+r.recargos?.tasaTotal;       // '38.94'   (11 meses × 1.47% de 2025 + 11 × 2.07% de 2026)
+r.recargos?.importe?.formatted; // '$4,170.47'
+r.totalAPagar.formatted;     // '$14,880.00' (ajuste al peso del art. 20)
+r.avisos;                    // avisos en español e inglés, por ejemplo si el INPC aún no se publica
+
+// 2. Interés legal (CCF 2395 / CCo 362)
+calcularInteresLegal({ capital: '100000', tipo: 'civil', desde: '2025-01-15', hasta: '2025-07-15' })
+  .interes.formatted;        // '$4,463.01' (181 días)
+
+// 3. Multas en UMA o salario mínimo
+convertirMulta({ cantidad: '100', unidad: 'uma', fecha: '2026-03-10' }).pesos.formatted; // '$11,731.00'
+convertirMulta({ cantidad: '30', unidad: 'auto', fecha: '2010-05-05' }).pesos.formatted; // '$1,723.80' (área A)
+```
+
+Todo está tipado (`ActualizacionResult`, `InteresResult`, `MultaResult`, `Notice`). Una captura inválida lanza `CalculationInputError` con el mensaje en `es` y `en`.
+
+<details>
+<summary>Opciones de cada función</summary>
+
+| Función | Campo | Significado | Por omisión |
+|---|---|---|---|
+| `calcularActualizacion` | `monto`, `fechaVencimiento`, `fechaPago` | Contribución histórica y fechas `AAAA-MM-DD` | obligatorio |
+| | `recargos` | Calcular recargos | `true` |
+| | `topeMesesRecargos` | Tope de meses de recargos; `null` para los casos del art. 67 | `60` |
+| | `tasasManuales` | Tasa mensual de mora por año, por ejemplo `{ 2028: '2.07' }`; gana a la tabla | ninguna |
+| | `tasaFaltantes` | Tasa mensual de mora para todo año sin dato | ninguna |
+| | `inpc`, `tablaTasas`, `tablaMensual` | Series propias en lugar de las incluidas | incluidas |
+| `calcularInteresLegal` | `capital`, `tipo` (`civil` o `mercantil`), `desde`, `hasta` | `desde` es el vencimiento (no cuenta), `hasta` sí cuenta | obligatorio |
+| | `baseDias` | `365` o `360` | `365` |
+| `convertirMulta` | `cantidad`, `fecha` | Número de UMA o de días de salario | obligatorio |
+| | `unidad` | `auto`, `uma` o `salario-minimo` | obligatorio |
+| | `zona` | `general`, `zlfn`, `a`, `b` o `c` | `general` |
+| | `datos` | Series propias, por ejemplo `datasetFromApi(...)` con lo descargado de indicadores-mx | incluidas |
+
+</details>
+
+### Calculadora web
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build:web  # sitio estático en web-dist/
+```
+
+Al abrir, la página pide a la API de indicadores-mx la versión más reciente de las series; si no hay conexión usa la copia incluida y lo dice. La URL guarda el cálculo (`?c=act&monto=10000&venc=2025-02-17&pago=2026-12-14`) para compartirlo sin datos personales. "Imprimir o PDF" incluye el detalle mes por mes de los recargos.
+
+## Ejemplos resueltos a mano
+
+Cada caso está en las pruebas ([`test/`](test)) con la aritmética en comentarios. Hay al menos un caso por fórmula.
+
+**Actualización y recargos.** $10,000 que debieron pagarse el 2025-02-17 y se pagan el 2026-12-14.
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Mes anterior al más antiguo | febrero de 2025 menos uno | enero de 2025, INPC 138.343 |
+| Mes anterior al más reciente | diciembre de 2026 menos uno | noviembre de 2026, INPC 148.176 |
+| Factor (art. 17-A) | 148.176 ÷ 138.343 = 1.07107696, truncado al diezmilésimo | 1.0710 |
+| Contribución actualizada | $10,000.00 × 1.0710 | $10,710.00 |
+| Meses de mora (art. 21) | del 2025-02-17 al 2026-12-14: 21 meses completos y una fracción | 22 |
+| Tasa de cada mes | 11 meses que empiezan en 2025: 0.98% de la LIF 2025 más 50% = 1.47%; 11 que empiezan en 2026: 1.38% de la LIF 2026 más 50% = 2.07% | |
+| Tasa acumulada | 11 × 1.47% + 11 × 2.07% = 16.17% + 22.77% | 38.94% |
+| Recargos | $10,710.00 × 38.94% = 4,170.474 | $4,170.47 |
+| Total | $10,710.00 + $4,170.47 | $14,880.47 |
+| Para pago (art. 20) | 47 centavos bajan al peso | $14,880 |
+
+Otros casos en las pruebas: el cambio de tasa de 2017 a 2018 (1.13% a 1.47%) a mitad del periodo; un pago de 2003 con las tasas mensuales que publicaba la SHCP; un INPC anterior a agosto de 2018; el pago tardío dentro del mismo mes (factor 1, un mes de recargos); un factor menor a 1 (abril de 2020); un INPC aún no publicado; el tope de cinco años y su excepción del art. 67.
+
+**Interés legal.** $100,000 de una deuda civil vencida el 2025-01-15, hasta el 2025-07-15: 181 días; 100,000 × 9% × 181 ÷ 365 = **$4,463.01**. Mercantil: $250,000 del 2024-03-01 al 2025-03-01, 365 días al 6% = **$15,000.00** (con base 360: $15,208.33).
+
+**Multas.** 100 UMA al 2026-03-10: 100 × $117.31 = **$11,731.00**. 20 UMA al 2023-01-31 (todavía rige la UMA de 2022): 20 × $96.22 = **$1,924.40**. 30 días de salario mínimo al 2010-05-05 en el área A: 30 × $57.46 = **$1,723.80**.
+
+## Fórmulas y fundamento
+
+| Cálculo | Fórmula | Fundamento |
+|---|---|---|
+| Factor de actualización | INPC del mes anterior al más reciente ÷ INPC del mes anterior al más antiguo; hasta el diezmilésimo; si es menor a 1, es 1; sin fracciones de mes; si el INPC requerido no se ha publicado, el último publicado | CFF art. 17-A, párrafos primero, segundo, quinto y último |
+| Periodo de actualización en mora | desde el mes en que debió pagarse hasta el mes en que se paga | CFF art. 21, primer párrafo |
+| Recargos | contribución actualizada × suma de las tasas mensuales de cada mes o fracción de mora; tasa = la de la LIF más 50%, a la centésima | CFF art. 21, párrafos primero, segundo y quinto; LIF de cada año |
+| Ajuste para pago | 1 a 50 centavos bajan al peso, 51 a 99 suben | CFF art. 20, párrafo noveno |
+| Interés legal civil | capital × 9% × días ÷ 365 | CCF art. 2395 |
+| Interés legal mercantil | capital × 6% × días ÷ 365, desde el día siguiente al vencimiento | CCo art. 362 |
+| Multa en UMA | cantidad × UMA diaria vigente en la fecha | CPEUM art. 26, apartado B; Ley para Determinar el Valor de la UMA; Decreto de desindexación (DOF 27-01-2016), transitorios |
+| Multa en salario mínimo | cantidad × salario mínimo diario vigente en la fecha y la zona | Resoluciones de la CONASAMI |
+
+Los textos de los artículos se tomaron de [leyes-mx](https://github.com/BEG-lag/leyes-mx): CFF con última reforma DOF 09-04-2026, CCF 14-11-2025 y CCo 18-02-2026.
+
+**Redondeo.** El factor se trunca a cuatro decimales. La contribución actualizada, la actualización y los recargos se redondean al centavo (mitad hacia arriba). Los recargos se calculan sobre la contribución actualizada ya redondeada. El interés y las multas se calculan exactos y se redondean una vez al centavo.
+
+## Interpretaciones por omisión que hay que validar
+
+La ley no resuelve todo. Estas son las lecturas que la herramienta hace sin preguntar; un abogado debe validarlas para cada caso:
+
+1. **[SUPUESTO] Conteo de meses de recargos.** Un mes de mora se cierra el mismo día del mes siguiente (vence el 17 de enero, pagar el 17 de febrero es un mes; el 18, dos). Si el día no existe, cuenta el último del mes.
+2. **[SUPUESTO] Año de la tasa.** Cada mes de mora toma la tasa de la LIF del año en que empieza ese mes (el día siguiente al vencimiento o a su aniversario mensual). Otra lectura asignaría la tasa por los meses calendario del periodo de actualización; sólo cambia el resultado cuando la tasa cambió entre años, como en 2018 (1.13% a 1.47%) y en 2026 (1.47% a 2.07%). De 2003 a 2005 cada mes de mora toma la tasa que la SHCP publicó para el mes calendario en que empieza.
+3. **[SUPUESTO] Redondeo de 2006 a 2011.** 0.75% × 1.5 = 1.125%; la regla de redondeo a la centésima entró al CFF en 2012. Se usa 1.13%, como la práctica, sin haber encontrado la disposición que lo fije para esos años.
+4. **[SUPUESTO] Truncar y no redondear el factor.** "Hasta el diezmilésimo" se lee como truncar al cuarto decimal, que es la práctica del SAT.
+5. **[SUPUESTO] Base de los recargos.** Se aplican a la contribución actualizada redondeada al centavo.
+6. **[SUPUESTO] INPC anterior a agosto de 2018.** Se usa la serie que el INEGI reexpresó en base 2018. El factor puede diferir en el cuarto decimal del que se calculaba entonces con la base vigente.
+7. **[SUPUESTO] Tope de cinco años.** Se aplica por omisión; quítalo en los casos del art. 67 del CFF.
+8. **[SUPUESTO] Interés legal con base 365 y días naturales,** desde el día siguiente al vencimiento y hasta el día final incluido. Hay criterios que usan año comercial de 360 días: es una opción.
+9. **[SUPUESTO] El interés legal es simple,** sin capitalización (art. 363 CCo y art. 2397 CCF limitan el anatocismo).
+10. **[SUPUESTO] "Salario mínimo general" antes del 1 de octubre de 2015 es el del área A** (la del Distrito Federal). El área C después del 27 de noviembre de 2012 se trata como área B.
+11. **[SUPUESTO] La UMA rige desde el 28 de enero de 2016,** día en que entró en vigor el Decreto de desindexación, con el valor del salario mínimo general de ese día ($73.04).
+12. **[SUPUESTO] Fecha del valor de la multa.** El usuario elige la fecha (infracción, resolución o pago); qué fecha manda depende de la norma de cada multa.
+13. **Fuera de alcance:** el plazo que se corre por día inhábil (art. 12 CFF), recargos por prórroga o pago a plazos (art. 66 CFF), aprovechamientos con reglas propias y contribuciones locales.
+
+## Datos oficiales
+
+**INPC, UMA y salario mínimo.** Vienen de la API estática de [indicadores-mx](https://beg-lag.github.io/indicadores-mx/) (`v1/{serie}/all.json`). La biblioteca incluye una copia en [`src/data/snapshot/`](src/data/snapshot) que un flujo programado ([`update-data.yml`](.github/workflows/update-data.yml)) renueva cada mes cuando el INEGI publica el INPC; la página web además pide la versión en vivo al abrir. El INPC cubre desde enero de 2003, la UMA desde 2016 y el salario mínimo desde 1993.
+
+**Tasas de recargos.** [`src/data/recargos-lif.json`](src/data/recargos-lif.json) trae, por año, la tasa mensual de prórroga que fija la Ley de Ingresos de la Federación, el artículo, la fecha de publicación en el DOF, la liga y si se cotejó con el texto oficial. La tasa de mora se calcula de ahí (más 50%, a la centésima): 1.13% de 2004 a 2017, 1.47% de 2018 a 2025 y 2.07% en 2026 y 2027 (la LIF 2026 subió la base de 0.98% a 1.38% y la pasó al art. 11). De 2003 a 2005 trae además las 36 tasas mensuales que publicó la SHCP. Las 25 leyes y los 36 avisos se cotejaron con su texto oficial. La tabla legible con sus fuentes está en [`docs/fuentes.md`](docs/fuentes.md). Para 2028 en adelante, o si el periodo cae fuera de la tabla, la calculadora marca **[BRECHA DE DATO]** y pide la tasa.
+
+## Limitaciones
+
+- No determina si la contribución se debe ni su monto histórico: parte de él.
+- No corre el vencimiento por días inhábiles ni aplica facilidades administrativas, condonaciones o reducciones.
+- Las multas sólo se convierten a pesos: no se calcula su monto mínimo o máximo ni su actualización (art. 70 CFF).
+- El interés convencional y el control de usura quedan fuera; sólo el legal.
+- Los códigos civiles de los estados pueden fijar otra tasa legal; aquí sólo el federal.
+
+## Desarrollo
+
+```bash
+npm install
+npm run check         # tipos + lint + revisión de guiones largos + pruebas con cobertura + build
+npm run test:watch
+npm run data:update   # renueva la copia de indicadores-mx
+```
+
+- **Pruebas** ([`test/`](test)): casos resueltos a mano para cada fórmula, casos límite (meses que no tienen el día, bisiestos, factor menor a 1, INPC no publicado, tope de cinco años, cambio de tasa), el lector de la API y el estado de la URL. CI exige umbrales de cobertura.
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): tipos, lint, pruebas con cobertura y build en Node 22 y 24. [`pages.yml`](.github/workflows/pages.yml) publica la calculadora en GitHub Pages.
+
+## Aviso
+
+**Herramienta informativa. No constituye opinión legal ni asesoría fiscal.** Los resultados dependen de datos oficiales que pueden corregirse y de interpretaciones que deben validarse con la autoridad competente (SAT, tribunales) o con un profesional para cada caso.
+
+## Autor
+
+**Benjamín Esponda García**, abogado corporativo mexicano en la Ciudad de México, que construye herramientas legales con IA.
+
+- Sitio: [pivotek.mx](https://pivotek.mx)
+- Para abogados: [Con Criterio](https://concriterio.mx), kit de IA para la práctica legal en México.
+
+Desarrollado con asistencia de IA (Claude Code). Se agradecen issues y correcciones, sobre todo de interpretación legal.
+
+Publicado bajo la [licencia MIT](LICENSE).

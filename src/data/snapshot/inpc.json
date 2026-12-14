@@ -1,0 +1,1543 @@
+{
+ "series": "inpc",
+ "api": "https://beg-lag.github.io/indicadores-mx/v1/inpc/all.json",
+ "last": "2026-11",
+ "count": 287,
+ "observations": [
+  {
+   "date": "2003-01",
+   "value": "53.525440675316",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-02",
+   "value": "53.674122454969",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-03",
+   "value": "54.012930412786",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-04",
+   "value": "54.10514419947",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-05",
+   "value": "53.930559670749",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-06",
+   "value": "53.975112399147",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-07",
+   "value": "54.053338701333",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-08",
+   "value": "54.215489910502",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-09",
+   "value": "54.538238163897",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-10",
+   "value": "54.738207386707",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-11",
+   "value": "55.19254160537",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2003-12",
+   "value": "55.429810786838",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-01",
+   "value": "55.77431734945",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-02",
+   "value": "56.107944757453",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-03",
+   "value": "56.298070935617",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-04",
+   "value": "56.383031952562",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-05",
+   "value": "56.241602942647",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-06",
+   "value": "56.331744509406",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-07",
+   "value": "56.479390179097",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-08",
+   "value": "56.82804118156",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-09",
+   "value": "57.297917049664",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-10",
+   "value": "57.694747165395",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-11",
+   "value": "58.186899397697",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2004-12",
+   "value": "58.307088153376",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-01",
+   "value": "58.309160373301",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-02",
+   "value": "58.503430991316",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-03",
+   "value": "58.767120976834",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-04",
+   "value": "58.976415189308",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-05",
+   "value": "58.828251464636",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-06",
+   "value": "58.771783471666",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-07",
+   "value": "59.001799883395",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-08",
+   "value": "59.072255360862",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-09",
+   "value": "59.309006487348",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-10",
+   "value": "59.454579937114",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-11",
+   "value": "59.882493351727",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2005-12",
+   "value": "60.250312388501",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-01",
+   "value": "60.603625885796",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-02",
+   "value": "60.696357727462",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-03",
+   "value": "60.772511809723",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-04",
+   "value": "60.861617266519",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-05",
+   "value": "60.590674511262",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-06",
+   "value": "60.64299806438",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-07",
+   "value": "60.809293713401",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-08",
+   "value": "61.119608647242",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-09",
+   "value": "61.736612130056",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-10",
+   "value": "62.006518775351",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-11",
+   "value": "62.331857303652",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2006-12",
+   "value": "62.692423570686",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-01",
+   "value": "63.016207934044",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-02",
+   "value": "63.19234662771",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-03",
+   "value": "63.329113142793",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-04",
+   "value": "63.291295129152",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-05",
+   "value": "62.982534360255",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-06",
+   "value": "63.058170387535",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-07",
+   "value": "63.326004812904",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-08",
+   "value": "63.583996193627",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-09",
+   "value": "64.077702590875",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-10",
+   "value": "64.327405091896",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-11",
+   "value": "64.781221255577",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2007-12",
+   "value": "65.049055680946",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-01",
+   "value": "65.350563680104",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-02",
+   "value": "65.544834298119",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-03",
+   "value": "66.019890716036",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-04",
+   "value": "66.170126660634",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-05",
+   "value": "66.098635073205",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-06",
+   "value": "66.372168103369",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-07",
+   "value": "66.742059360068",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-08",
+   "value": "67.127492266209",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-09",
+   "value": "67.58493481476",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-10",
+   "value": "68.0454856932",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-11",
+   "value": "68.818941780387",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2008-12",
+   "value": "69.295552363249",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-01",
+   "value": "69.456149407474",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-02",
+   "value": "69.60949368196",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-03",
+   "value": "70.009950182561",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-04",
+   "value": "70.254990188749",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-05",
+   "value": "70.050358471108",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-06",
+   "value": "70.179354161469",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-07",
+   "value": "70.370516449595",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-08",
+   "value": "70.538884318541",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-09",
+   "value": "70.892715870818",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-10",
+   "value": "71.107190633106",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-11",
+   "value": "71.476045779843",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2009-12",
+   "value": "71.771855174205",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-01",
+   "value": "72.552045976151",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-02",
+   "value": "72.971670511062",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-03",
+   "value": "73.489725492434",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-04",
+   "value": "73.255564640854",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-05",
+   "value": "72.793977652452",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-06",
+   "value": "72.771183233271",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-07",
+   "value": "72.92919000259",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-08",
+   "value": "73.131749500306",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-09",
+   "value": "73.515110186521",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-10",
+   "value": "73.968926350203",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-11",
+   "value": "74.561581248892",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2010-12",
+   "value": "74.93095445061",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-01",
+   "value": "75.295991345634",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-02",
+   "value": "75.578460244005",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-03",
+   "value": "75.723450928541",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-04",
+   "value": "75.71744095198",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-05",
+   "value": "75.159264378869",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-06",
+   "value": "75.155508143518",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-07",
+   "value": "75.516106737184",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-08",
+   "value": "75.635555021335",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-09",
+   "value": "75.821113047659",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-10",
+   "value": "76.332712302422",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-11",
+   "value": "77.158332832502",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2011-12",
+   "value": "77.792385359697",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-01",
+   "value": "78.343049462107",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-02",
+   "value": "78.502313840976",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-03",
+   "value": "78.547388665184",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-04",
+   "value": "78.300979626179",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-05",
+   "value": "78.053819340105",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-06",
+   "value": "78.4136666867",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-07",
+   "value": "78.8538974698",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-08",
+   "value": "79.090540296893",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-09",
+   "value": "79.439118937436",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-10",
+   "value": "79.841036119959",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-11",
+   "value": "80.383436504598",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2012-12",
+   "value": "80.568243283851",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-01",
+   "value": "80.89278201815",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-02",
+   "value": "81.290942965322",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-03",
+   "value": "81.887433139011",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-04",
+   "value": "81.941522928061",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-05",
+   "value": "81.668820241601",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-06",
+   "value": "81.619237934972",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-07",
+   "value": "81.592193040447",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-08",
+   "value": "81.824328385119",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-09",
+   "value": "82.132339683875",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-10",
+   "value": "82.522988160346",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-11",
+   "value": "83.292265160166",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2013-12",
+   "value": "83.770058296773",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-01",
+   "value": "84.519051625699",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-02",
+   "value": "84.733157040688",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-03",
+   "value": "84.96529238536",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-04",
+   "value": "84.806779253561",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-05",
+   "value": "84.535579061242",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-06",
+   "value": "84.682072239918",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-07",
+   "value": "84.914958831661",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-08",
+   "value": "85.219965142136",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-09",
+   "value": "85.596339924274",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-10",
+   "value": "86.06962557846",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-11",
+   "value": "86.763777871266",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2014-12",
+   "value": "87.188983712964",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-01",
+   "value": "87.110102770599",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-02",
+   "value": "87.275377126029",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-03",
+   "value": "87.630716990204",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-04",
+   "value": "87.403840375023",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-05",
+   "value": "86.967365827273",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-06",
+   "value": "87.11310775888",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-07",
+   "value": "87.240819760803",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-08",
+   "value": "87.424875292986",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-09",
+   "value": "87.752419015566",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-10",
+   "value": "88.203918504718",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-11",
+   "value": "88.685467876675",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2015-12",
+   "value": "89.046817717411",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-01",
+   "value": "89.386381393113",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-02",
+   "value": "89.777781116654",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-03",
+   "value": "89.910000600998",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-04",
+   "value": "89.625277961416",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-05",
+   "value": "89.225614520103",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-06",
+   "value": "89.324027886291",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-07",
+   "value": "89.556914478034",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-08",
+   "value": "89.809333493599",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-09",
+   "value": "90.357743854799",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-10",
+   "value": "90.906154215999",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-11",
+   "value": "91.616833944348",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2016-12",
+   "value": "92.039034797764",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-01",
+   "value": "93.603882444858",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-02",
+   "value": "94.144780335357",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-03",
+   "value": "94.722489332292",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-04",
+   "value": "94.838932628163",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-05",
+   "value": "94.725494320572",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-06",
+   "value": "94.963639641805",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-07",
+   "value": "95.322735741331",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-08",
+   "value": "95.793767654306",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-09",
+   "value": "96.093515235291",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-10",
+   "value": "96.69826912675",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-11",
+   "value": "97.695173988821",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2017-12",
+   "value": "98.272882985756",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-01",
+   "value": "98.794999699501",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-02",
+   "value": "99.17137448164",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-03",
+   "value": "99.492156980588",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-04",
+   "value": "99.154847046097",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-05",
+   "value": "98.994080173087",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-06",
+   "value": "99.376464931787",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-07",
+   "value": "99.909099104514",
+   "url": "https://www.inegi.org.mx/contenidos/programas/inpc/2018/datosabiertos/inpc_indicador_mensual_csv.zip"
+  },
+  {
+   "date": "2018-08",
+   "value": "100.492",
+   "dof_date": "2018-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5537424&fecha=10/09/2018"
+  },
+  {
+   "date": "2018-09",
+   "value": "100.917",
+   "dof_date": "2018-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5540593&fecha=10/10/2018"
+  },
+  {
+   "date": "2018-10",
+   "value": "101.44",
+   "dof_date": "2018-11-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5543437&fecha=09/11/2018"
+  },
+  {
+   "date": "2018-11",
+   "value": "102.303",
+   "dof_date": "2018-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5546133&fecha=10/12/2018"
+  },
+  {
+   "date": "2018-12",
+   "value": "103.02",
+   "dof_date": "2019-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5547866&fecha=10/01/2019"
+  },
+  {
+   "date": "2019-01",
+   "value": "103.108",
+   "dof_date": "2019-02-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5549961&fecha=08/02/2019"
+  },
+  {
+   "date": "2019-02",
+   "value": "103.079",
+   "dof_date": "2019-03-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5552308&fecha=08/03/2019"
+  },
+  {
+   "date": "2019-03",
+   "value": "103.476",
+   "dof_date": "2019-04-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5557488&fecha=10/04/2019"
+  },
+  {
+   "date": "2019-04",
+   "value": "103.531",
+   "dof_date": "2019-05-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5559964&fecha=10/05/2019"
+  },
+  {
+   "date": "2019-05",
+   "value": "103.233",
+   "dof_date": "2019-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5562306&fecha=10/06/2019"
+  },
+  {
+   "date": "2019-06",
+   "value": "103.299",
+   "dof_date": "2019-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5565387&fecha=10/07/2019"
+  },
+  {
+   "date": "2019-07",
+   "value": "103.687",
+   "dof_date": "2019-08-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5567574&fecha=09/08/2019"
+  },
+  {
+   "date": "2019-08",
+   "value": "103.67",
+   "dof_date": "2019-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5571713&fecha=10/09/2019"
+  },
+  {
+   "date": "2019-09",
+   "value": "103.942",
+   "dof_date": "2019-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5574999&fecha=10/10/2019"
+  },
+  {
+   "date": "2019-10",
+   "value": "104.503",
+   "dof_date": "2019-11-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5578297&fecha=08/11/2019"
+  },
+  {
+   "date": "2019-11",
+   "value": "105.346",
+   "dof_date": "2019-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5581415&fecha=10/12/2019"
+  },
+  {
+   "date": "2019-12",
+   "value": "105.934",
+   "dof_date": "2020-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5583732&fecha=10/01/2020"
+  },
+  {
+   "date": "2020-01",
+   "value": "106.447",
+   "dof_date": "2020-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5585933&fecha=10/02/2020"
+  },
+  {
+   "date": "2020-02",
+   "value": "106.889",
+   "dof_date": "2020-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5588829&fecha=10/03/2020"
+  },
+  {
+   "date": "2020-03",
+   "value": "106.838",
+   "dof_date": "2020-04-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5591390&fecha=08/04/2020"
+  },
+  {
+   "date": "2020-04",
+   "value": "105.755",
+   "dof_date": "2020-05-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5593078&fecha=08/05/2020"
+  },
+  {
+   "date": "2020-05",
+   "value": "106.162",
+   "dof_date": "2020-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5594799&fecha=10/06/2020"
+  },
+  {
+   "date": "2020-06",
+   "value": "106.743",
+   "dof_date": "2020-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5596572&fecha=10/07/2020"
+  },
+  {
+   "date": "2020-07",
+   "value": "107.444",
+   "dof_date": "2020-08-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5598065&fecha=10/08/2020"
+  },
+  {
+   "date": "2020-08",
+   "value": "107.867",
+   "dof_date": "2020-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5600108&fecha=10/09/2020"
+  },
+  {
+   "date": "2020-09",
+   "value": "108.114",
+   "dof_date": "2020-10-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5602300&fecha=09/10/2020"
+  },
+  {
+   "date": "2020-10",
+   "value": "108.774",
+   "dof_date": "2020-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5604594&fecha=10/11/2020"
+  },
+  {
+   "date": "2020-11",
+   "value": "108.856",
+   "dof_date": "2020-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5607247&fecha=10/12/2020"
+  },
+  {
+   "date": "2020-12",
+   "value": "109.271",
+   "dof_date": "2021-01-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5609632&fecha=08/01/2021"
+  },
+  {
+   "date": "2021-01",
+   "value": "110.21",
+   "dof_date": "2021-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5611254&fecha=10/02/2021"
+  },
+  {
+   "date": "2021-02",
+   "value": "110.907",
+   "dof_date": "2021-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5613270&fecha=10/03/2021"
+  },
+  {
+   "date": "2021-03",
+   "value": "111.824",
+   "dof_date": "2021-04-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5615544&fecha=09/04/2021"
+  },
+  {
+   "date": "2021-04",
+   "value": "112.19",
+   "dof_date": "2021-05-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5617922&fecha=10/05/2021"
+  },
+  {
+   "date": "2021-05",
+   "value": "112.419",
+   "dof_date": "2021-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5620808&fecha=10/06/2021"
+  },
+  {
+   "date": "2021-06",
+   "value": "113.018",
+   "dof_date": "2021-07-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5623469&fecha=09/07/2021"
+  },
+  {
+   "date": "2021-07",
+   "value": "113.682",
+   "dof_date": "2021-08-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5626174&fecha=10/08/2021"
+  },
+  {
+   "date": "2021-08",
+   "value": "113.899",
+   "dof_date": "2021-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5629464&fecha=10/09/2021"
+  },
+  {
+   "date": "2021-09",
+   "value": "114.601",
+   "dof_date": "2021-10-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5632133&fecha=08/10/2021"
+  },
+  {
+   "date": "2021-10",
+   "value": "115.561",
+   "dof_date": "2021-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5634944&fecha=10/11/2021"
+  },
+  {
+   "date": "2021-11",
+   "value": "116.884",
+   "dof_date": "2021-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5637916&fecha=10/12/2021"
+  },
+  {
+   "date": "2021-12",
+   "value": "117.308",
+   "dof_date": "2022-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5640426&fecha=10/01/2022"
+  },
+  {
+   "date": "2022-01",
+   "value": "118.002",
+   "dof_date": "2022-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5642467&fecha=10/02/2022"
+  },
+  {
+   "date": "2022-02",
+   "value": "118.981",
+   "dof_date": "2022-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5645211&fecha=10/03/2022"
+  },
+  {
+   "date": "2022-03",
+   "value": "120.159",
+   "dof_date": "2022-04-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5648478&fecha=08/04/2022"
+  },
+  {
+   "date": "2022-04",
+   "value": "120.809",
+   "dof_date": "2022-05-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5651490&fecha=10/05/2022"
+  },
+  {
+   "date": "2022-05",
+   "value": "121.022",
+   "dof_date": "2022-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5654779&fecha=10/06/2022"
+  },
+  {
+   "date": "2022-06",
+   "value": "122.044",
+   "dof_date": "2022-07-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5657514&fecha=08/07/2022"
+  },
+  {
+   "date": "2022-07",
+   "value": "122.948",
+   "dof_date": "2022-08-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5660871&fecha=10/08/2022"
+  },
+  {
+   "date": "2022-08",
+   "value": "123.803",
+   "dof_date": "2022-09-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5664027&fecha=09/09/2022"
+  },
+  {
+   "date": "2022-09",
+   "value": "124.571",
+   "dof_date": "2022-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5667662&fecha=10/10/2022"
+  },
+  {
+   "date": "2022-10",
+   "value": "125.276",
+   "dof_date": "2022-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5670986&fecha=10/11/2022"
+  },
+  {
+   "date": "2022-11",
+   "value": "125.997",
+   "dof_date": "2022-12-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5673843&fecha=09/12/2022"
+  },
+  {
+   "date": "2022-12",
+   "value": "126.478",
+   "dof_date": "2023-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5676669&fecha=10/01/2023"
+  },
+  {
+   "date": "2023-01",
+   "value": "127.336",
+   "dof_date": "2023-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5679238&fecha=10/02/2023"
+  },
+  {
+   "date": "2023-02",
+   "value": "128.046",
+   "dof_date": "2023-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5682364&fecha=10/03/2023"
+  },
+  {
+   "date": "2023-03",
+   "value": "128.389",
+   "dof_date": "2023-04-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5685168&fecha=10/04/2023"
+  },
+  {
+   "date": "2023-04",
+   "value": "128.363",
+   "dof_date": "2023-05-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5688310&fecha=10/05/2023"
+  },
+  {
+   "date": "2023-05",
+   "value": "128.084",
+   "dof_date": "2023-06-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5691715&fecha=09/06/2023"
+  },
+  {
+   "date": "2023-06",
+   "value": "128.214",
+   "dof_date": "2023-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5694908&fecha=10/07/2023"
+  },
+  {
+   "date": "2023-07",
+   "value": "128.832",
+   "dof_date": "2023-08-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5698140&fecha=10/08/2023"
+  },
+  {
+   "date": "2023-08",
+   "value": "129.545",
+   "dof_date": "2023-09-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5701293&fecha=08/09/2023"
+  },
+  {
+   "date": "2023-09",
+   "value": "130.12",
+   "dof_date": "2023-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5704458&fecha=10/10/2023"
+  },
+  {
+   "date": "2023-10",
+   "value": "130.609",
+   "dof_date": "2023-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5708314&fecha=10/11/2023"
+  },
+  {
+   "date": "2023-11",
+   "value": "131.445",
+   "dof_date": "2023-12-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5710899&fecha=08/12/2023"
+  },
+  {
+   "date": "2023-12",
+   "value": "132.373",
+   "dof_date": "2024-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5714084&fecha=10/01/2024"
+  },
+  {
+   "date": "2024-01",
+   "value": "133.555",
+   "dof_date": "2024-02-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5716537&fecha=09/02/2024"
+  },
+  {
+   "date": "2024-02",
+   "value": "133.681",
+   "dof_date": "2024-03-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5719602&fecha=08/03/2024"
+  },
+  {
+   "date": "2024-03",
+   "value": "134.065",
+   "dof_date": "2024-04-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5722818&fecha=10/04/2024"
+  },
+  {
+   "date": "2024-04",
+   "value": "134.336",
+   "dof_date": "2024-05-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5726267&fecha=10/05/2024"
+  },
+  {
+   "date": "2024-05",
+   "value": "134.087",
+   "dof_date": "2024-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5729985&fecha=10/06/2024"
+  },
+  {
+   "date": "2024-06",
+   "value": "134.594",
+   "dof_date": "2024-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5732922&fecha=10/07/2024"
+  },
+  {
+   "date": "2024-07",
+   "value": "136.003",
+   "dof_date": "2024-08-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5735649&fecha=09/08/2024"
+  },
+  {
+   "date": "2024-08",
+   "value": "136.013",
+   "dof_date": "2024-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5738656&fecha=10/09/2024"
+  },
+  {
+   "date": "2024-09",
+   "value": "136.08",
+   "dof_date": "2024-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5740784&fecha=10/10/2024"
+  },
+  {
+   "date": "2024-10",
+   "value": "136.828",
+   "dof_date": "2024-11-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5742649&fecha=08/11/2024"
+  },
+  {
+   "date": "2024-11",
+   "value": "137.424",
+   "dof_date": "2024-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5744829&fecha=10/12/2024"
+  },
+  {
+   "date": "2024-12",
+   "value": "137.949",
+   "dof_date": "2025-01-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5746929&fecha=10/01/2025"
+  },
+  {
+   "date": "2025-01",
+   "value": "138.343",
+   "dof_date": "2025-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5748744&fecha=10/02/2025"
+  },
+  {
+   "date": "2025-02",
+   "value": "138.726",
+   "dof_date": "2025-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5751407&fecha=10/03/2025"
+  },
+  {
+   "date": "2025-03",
+   "value": "139.161",
+   "dof_date": "2025-04-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5754623&fecha=10/04/2025"
+  },
+  {
+   "date": "2025-04",
+   "value": "139.62",
+   "dof_date": "2025-05-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5756916&fecha=09/05/2025"
+  },
+  {
+   "date": "2025-05",
+   "value": "140.012",
+   "dof_date": "2025-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5759647&fecha=10/06/2025"
+  },
+  {
+   "date": "2025-06",
+   "value": "140.405",
+   "dof_date": "2025-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5762570&fecha=10/07/2025"
+  },
+  {
+   "date": "2025-07",
+   "value": "140.78",
+   "dof_date": "2025-08-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5765047&fecha=08/08/2025"
+  },
+  {
+   "date": "2025-08",
+   "value": "140.867",
+   "dof_date": "2025-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5767642&fecha=10/09/2025"
+  },
+  {
+   "date": "2025-09",
+   "value": "141.197",
+   "dof_date": "2025-10-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5769740&fecha=10/10/2025"
+  },
+  {
+   "date": "2025-10",
+   "value": "141.708",
+   "dof_date": "2025-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5772420&fecha=10/11/2025"
+  },
+  {
+   "date": "2025-11",
+   "value": "142.645",
+   "dof_date": "2025-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775730&fecha=10/12/2025"
+  },
+  {
+   "date": "2025-12",
+   "value": "143.042",
+   "dof_date": "2026-01-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778071&fecha=09/01/2026"
+  },
+  {
+   "date": "2026-01",
+   "value": "143.588",
+   "dof_date": "2026-02-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5779745&fecha=10/02/2026"
+  },
+  {
+   "date": "2026-02",
+   "value": "144.307",
+   "dof_date": "2026-03-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5781845&fecha=10/03/2026"
+  },
+  {
+   "date": "2026-03",
+   "value": "145.544",
+   "dof_date": "2026-04-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5784551&fecha=10/04/2026"
+  },
+  {
+   "date": "2026-04",
+   "value": "145.831",
+   "dof_date": "2026-05-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5786937&fecha=08/05/2026"
+  },
+  {
+   "date": "2026-05",
+   "value": "145.527",
+   "dof_date": "2026-06-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5790211&fecha=10/06/2026"
+  },
+  {
+   "date": "2026-06",
+   "value": "145.131",
+   "dof_date": "2026-07-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5793290&fecha=10/07/2026"
+  },
+  {
+   "date": "2026-07",
+   "value": "145.169",
+   "dof_date": "2026-08-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5795849&fecha=10/08/2026"
+  },
+  {
+   "date": "2026-08",
+   "value": "145.462",
+   "dof_date": "2026-09-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5798385&fecha=10/09/2026"
+  },
+  {
+   "date": "2026-09",
+   "value": "146.075",
+   "dof_date": "2026-10-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5800864&fecha=09/10/2026"
+  },
+  {
+   "date": "2026-10",
+   "value": "147.026",
+   "dof_date": "2026-11-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803352&fecha=10/11/2026"
+  },
+  {
+   "date": "2026-11",
+   "value": "148.176",
+   "dof_date": "2026-12-10",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5807262&fecha=10/12/2026"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "series": "salario-minimo-area-c",
+ "api": "https://beg-lag.github.io/indicadores-mx/v1/salario-minimo-area-c/all.json",
+ "last": "2012-01-01",
+ "count": 25,
+ "observations": [
+  {
+   "date": "1993-01-01",
+   "value": "12.05",
+   "valid_to": "1993-12-31",
+   "dof_date": "1992-12-07",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4702110&fecha=07/12/1992"
+  },
+  {
+   "date": "1994-01-01",
+   "value": "12.89",
+   "valid_to": "1994-12-31",
+   "dof_date": "1993-12-13",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4812691&fecha=13/12/1993"
+  },
+  {
+   "date": "1995-01-01",
+   "value": "13.79",
+   "valid_to": "1995-03-31",
+   "dof_date": "1994-12-21",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4779444&fecha=21/12/1994"
+  },
+  {
+   "date": "1995-04-01",
+   "value": "15.44",
+   "valid_to": "1995-12-03",
+   "dof_date": "1995-03-31",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4871665&fecha=31/03/1995"
+  },
+  {
+   "date": "1995-12-04",
+   "value": "17",
+   "valid_to": "1995-12-31",
+   "dof_date": "1995-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4885524&fecha=02/12/1995"
+  },
+  {
+   "date": "1996-01-01",
+   "value": "17",
+   "valid_to": "1996-03-31",
+   "dof_date": "1995-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4885526&fecha=02/12/1995"
+  },
+  {
+   "date": "1996-04-01",
+   "value": "19.05",
+   "valid_to": "1996-12-02",
+   "dof_date": "1996-03-28",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4877526&fecha=28/03/1996"
+  },
+  {
+   "date": "1996-12-03",
+   "value": "22.5",
+   "valid_to": "1996-12-31",
+   "dof_date": "1996-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4906226&fecha=02/12/1996"
+  },
+  {
+   "date": "1997-01-01",
+   "value": "22.5",
+   "valid_to": "1997-12-31",
+   "dof_date": "1996-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4906227&fecha=02/12/1996"
+  },
+  {
+   "date": "1998-01-01",
+   "value": "26.05",
+   "valid_to": "1998-12-02",
+   "dof_date": "1997-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4904613&fecha=23/12/1997"
+  },
+  {
+   "date": "1998-12-03",
+   "value": "29.7",
+   "valid_to": "1998-12-31",
+   "dof_date": "1998-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4901353&fecha=02/12/1998"
+  },
+  {
+   "date": "1999-01-01",
+   "value": "29.7",
+   "valid_to": "1999-12-31",
+   "dof_date": "1998-12-02",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4901380&fecha=02/12/1998"
+  },
+  {
+   "date": "2000-01-01",
+   "value": "32.7",
+   "valid_to": "2000-12-31",
+   "dof_date": "1999-12-31",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4958949&fecha=31/12/1999"
+  },
+  {
+   "date": "2001-01-01",
+   "value": "35.85",
+   "valid_to": "2001-12-31",
+   "dof_date": "2000-12-27",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=2065085&fecha=27/12/2000"
+  },
+  {
+   "date": "2002-01-01",
+   "value": "38.3",
+   "valid_to": "2002-12-31",
+   "dof_date": "2001-12-29",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=757736&fecha=29/12/2001"
+  },
+  {
+   "date": "2003-01-01",
+   "value": "40.3",
+   "valid_to": "2003-12-31",
+   "dof_date": "2002-12-26",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=716613&fecha=26/12/2002"
+  },
+  {
+   "date": "2004-01-01",
+   "value": "42.11",
+   "valid_to": "2004-12-31",
+   "dof_date": "2003-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=710844&fecha=23/12/2003"
+  },
+  {
+   "date": "2005-01-01",
+   "value": "44.05",
+   "valid_to": "2005-12-31",
+   "dof_date": "2004-12-22",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=754585&fecha=22/12/2004"
+  },
+  {
+   "date": "2006-01-01",
+   "value": "45.81",
+   "valid_to": "2006-12-31",
+   "dof_date": "2005-12-26",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=2103201&fecha=26/12/2005"
+  },
+  {
+   "date": "2007-01-01",
+   "value": "47.6",
+   "valid_to": "2007-12-31",
+   "dof_date": "2006-12-29",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4941892&fecha=29/12/2006"
+  },
+  {
+   "date": "2008-01-01",
+   "value": "49.5",
+   "valid_to": "2008-12-31",
+   "dof_date": "2007-12-27",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5011545&fecha=27/12/2007"
+  },
+  {
+   "date": "2009-01-01",
+   "value": "51.95",
+   "valid_to": "2009-12-31",
+   "dof_date": "2008-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5075377&fecha=23/12/2008"
+  },
+  {
+   "date": "2010-01-01",
+   "value": "54.47",
+   "valid_to": "2010-12-31",
+   "dof_date": "2009-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5126139&fecha=23/12/2009"
+  },
+  {
+   "date": "2011-01-01",
+   "value": "56.7",
+   "valid_to": "2011-12-31",
+   "dof_date": "2010-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5172213&fecha=23/12/2010"
+  },
+  {
+   "date": "2012-01-01",
+   "value": "59.08",
+   "valid_to": "2012-11-26",
+   "dof_date": "2011-12-19",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5225150&fecha=19/12/2011"
+  }
+ ]
+}

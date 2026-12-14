@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">actualiza-mx</title>
+  <desc id="desc">Calculator of actualización and recargos of late federal taxes, legal interest and fines in UMA. A receipt shows $10,000.00 due on 2025-02-17, the INPC factor 1.0710, recargos of 38.94% and a total of $14,880 to pay on 2026-12-14.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#eceee6" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="18%" r="60%">
+      <stop offset="0" stop-color="#cfff45" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#cfff45" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .serif { font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif; font-style: italic; }
+  </style>
+  <rect width="1280" height="400" fill="#0a0c10"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+
+  <g transform="translate(72 0)">
+    <rect x="0" y="92" width="16" height="16" rx="3" fill="#cfff45"/>
+    <text x="30" y="106" class="mono" font-size="20" font-weight="700" fill="#eceee6">actualiza<tspan fill="#969dab">-mx</tspan></text>
+    <text x="0" y="168" class="mono" font-size="46" font-weight="700" fill="#eceee6" letter-spacing="-1.5">Cuánto vale hoy,</text>
+    <text x="0" y="222" class="serif" font-size="54" fill="#cfff45">con fundamento.</text>
+    <text x="0" y="272" class="mono" font-size="15" fill="#969dab">Actualización y recargos · CFF arts. 17-A y 21</text>
+    <text x="0" y="298" class="mono" font-size="15" fill="#969dab">Interés legal · CCF 2395 (9%) · CCo 362 (6%)</text>
+    <text x="0" y="324" class="mono" font-size="15" fill="#969dab">Multas en UMA o salario mínimo · INPC y UMA del DOF</text>
+  </g>
+
+  <g transform="translate(760 64)">
+    <rect width="448" height="272" rx="16" fill="#11141b" stroke="#191d27"/>
+    <text x="28" y="44" class="mono" font-size="12" fill="#969dab" letter-spacing="1.2">CONTRIBUCIÓN DEL 2025-02-17, PAGO 2026-12-14</text>
+    <text x="28" y="86" class="mono" font-size="15" fill="#eceee6">Histórica</text>
+    <text x="420" y="86" class="mono" font-size="15" fill="#eceee6" text-anchor="end">$10,000.00</text>
+    <text x="28" y="116" class="mono" font-size="15" fill="#eceee6">Actualización</text>
+    <text x="28" y="134" class="mono" font-size="11" fill="#7fd8ff">148.176 ÷ 138.343 → 1.0710</text>
+    <text x="420" y="116" class="mono" font-size="15" fill="#eceee6" text-anchor="end">$710.00</text>
+    <text x="28" y="164" class="mono" font-size="15" fill="#eceee6">Recargos</text>
+    <text x="28" y="182" class="mono" font-size="11" fill="#7fd8ff">11 × 1.47% + 11 × 2.07% = 38.94%</text>
+    <text x="420" y="164" class="mono" font-size="15" fill="#eceee6" text-anchor="end">$4,170.47</text>
+    <line x1="28" x2="420" y1="204" y2="204" stroke="#262b38"/>
+    <text x="28" y="244" class="mono" font-size="13" fill="#969dab" letter-spacing="1">TOTAL A PAGAR</text>
+    <text x="420" y="246" class="mono" font-size="30" font-weight="700" fill="#cfff45" text-anchor="end">$14,880</text>
+  </g>
+</svg>

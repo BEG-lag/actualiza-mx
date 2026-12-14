@@ -1,0 +1,12 @@
+{
+  "name": "actualiza-mx · Actualización, recargos, interés legal y multas",
+  "short_name": "actualiza-mx",
+  "description": "Actualización y recargos (CFF arts. 17-A y 21), interés legal civil y mercantil y multas en UMA o salario mínimo, con valores del DOF.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

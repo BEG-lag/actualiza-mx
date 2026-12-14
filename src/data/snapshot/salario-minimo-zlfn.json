@@ -1,0 +1,63 @@
+{
+ "series": "salario-minimo-zlfn",
+ "api": "https://beg-lag.github.io/indicadores-mx/v1/salario-minimo-zlfn/all.json",
+ "last": "2026-01-01",
+ "count": 8,
+ "observations": [
+  {
+   "date": "2019-01-01",
+   "value": "176.72",
+   "valid_to": "2019-12-31",
+   "dof_date": "2018-12-26",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5547224&fecha=26/12/2018"
+  },
+  {
+   "date": "2020-01-01",
+   "value": "185.56",
+   "valid_to": "2020-12-31",
+   "dof_date": "2019-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5582641&fecha=23/12/2019"
+  },
+  {
+   "date": "2021-01-01",
+   "value": "213.39",
+   "valid_to": "2021-12-31",
+   "dof_date": "2020-12-23",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5608587&fecha=23/12/2020"
+  },
+  {
+   "date": "2022-01-01",
+   "value": "260.34",
+   "valid_to": "2022-12-31",
+   "dof_date": "2021-12-08",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5637615&fecha=08/12/2021"
+  },
+  {
+   "date": "2023-01-01",
+   "value": "312.41",
+   "valid_to": "2023-12-31",
+   "dof_date": "2022-12-07",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5673550&fecha=07/12/2022"
+  },
+  {
+   "date": "2024-01-01",
+   "value": "374.89",
+   "valid_to": "2024-12-31",
+   "dof_date": "2023-12-12",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5711066&fecha=12/12/2023"
+  },
+  {
+   "date": "2025-01-01",
+   "value": "419.88",
+   "valid_to": "2025-12-31",
+   "dof_date": "2024-12-19",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5745678&fecha=19/12/2024"
+  },
+  {
+   "date": "2026-01-01",
+   "value": "440.87",
+   "dof_date": "2025-12-09",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09/12/2025"
+  }
+ ]
+}

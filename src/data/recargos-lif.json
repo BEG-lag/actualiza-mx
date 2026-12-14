@@ -1,0 +1,653 @@
+{
+ "_descripcion": "Tasas mensuales de recargos. 'anios': la tasa de prórroga que fija la Ley de Ingresos de la Federación (LIF) de cada año; la de mora es esa más 50%, a la centésima (art. 21 CFF). 'meses': de 2003 a 2005 la LIF fijaba 1.5% reducible por fórmula y la SHCP publicaba en el DOF la tasa de cada mes; esas tasas de mora mandan sobre la anual. Cada fila cita su fuente y si se cotejó con el texto oficial (verificado). Revisado el 2026-12-14.",
+ "esquema": {
+  "desde": "1998-01-01",
+  "reformaDof": "1997-12-29",
+  "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref26_29dic97.pdf",
+  "cita": "La tasa de recargos para cada uno de los meses de mora será la que resulte de incrementar en 50% a la que mediante Ley fije anualmente el Congreso de la Unión.",
+  "redondeo": {
+   "desde": "2012-01-01",
+   "reformaDof": "2011-12-12",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5226398&fecha=12/12/2011",
+   "cita": "la tasa se considerará hasta la centésima y, en su caso, se ajustará a la centésima inmediata superior cuando el dígito de la milésima sea igual o mayor a 5"
+  }
+ },
+ "anios": [
+  {
+   "anio": 2003,
+   "prorroga": null,
+   "articulo": "LIF 2003, art. 8o., primer párrafo y fracciones I y II",
+   "dofFecha": "2002-12-30",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=717014&fecha=30/12/2002",
+   "verificado": true,
+   "cita": "...se causarán recargos al 1.5% mensual sobre los saldos insolutos, durante el año de 2003. Esta tasa se reducirá, en su caso, a la que resulte mayor entre: I. La tasa de 0.75%...",
+   "nota": "La LIF 2003 fija 1.5% mensual reducible a la mayor entre 0.75% y 0.75% x factor inflacionario (cuando el factor sea mayor que 1.07). La SHCP publicó en el DOF la tasa de cada mes (plazo y mora); ver la lista meses. No hay una tasa anual única. La LIF no enuncia la mora; los avisos mensuales sí."
+  },
+  {
+   "anio": 2004,
+   "prorroga": "0.75",
+   "articulo": "LIF 2004, art. 8o., primer párrafo y fracciones I y II",
+   "dofFecha": "2003-12-31",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=686055&fecha=31/12/2003",
+   "verificado": true,
+   "cita": "...se causarán recargos al 1.5% mensual sobre los saldos insolutos, durante el ejercicio fiscal de 2004. Esta tasa se reducirá, en su caso, a la que resulte mayor entre: I. La tasa de 0.75%...",
+   "nota": "La LIF 2004 fija 1.5% mensual reducible a la mayor entre 0.75% y 0.75% x factor inflacionario (cuando el factor sea mayor que 1.9). La SHCP publicó cada mes en el DOF la tasa efectiva: 0.75% plazo y 1.13% mora los 12 meses (ver la lista meses). El 0.75 de este campo es la tasa efectiva publicada, no el número que enuncia la LIF (1.5 reducible)."
+  },
+  {
+   "anio": 2005,
+   "prorroga": "0.75",
+   "articulo": "LIF 2005, art. 8o., primer párrafo y fracciones I y II",
+   "dofFecha": "2004-11-24",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=706867&fecha=24/11/2004",
+   "verificado": true,
+   "cita": "...se causarán recargos al 1.5% mensual sobre los saldos insolutos, durante el ejercicio fiscal de 2005. Esta tasa se reducirá, en su caso, a la que resulte mayor entre: I. La tasa de 0.75%...",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/LIF05_abro.pdf",
+   "nota": "La LIF 2005 fija 1.5% mensual reducible a la mayor entre 0.75% y 0.75% x factor inflacionario (cuando el factor sea mayor que 1.9). La SHCP publicó cada mes en el DOF la tasa efectiva: 0.75% plazo y 1.13% mora los 12 meses (ver la lista meses). El 0.75 de este campo es la tasa efectiva publicada, no el número que enuncia la LIF (1.5 reducible)."
+  },
+  {
+   "anio": 2006,
+   "prorroga": "0.75",
+   "articulo": "LIF 2006, art. 8o., fr. I",
+   "dofFecha": "2005-12-14",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4917374&fecha=14/12/2005",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75% mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/LIF_2006_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. Primer año en que la LIF fija una tasa única de prórroga sin cálculo mensual de la SHCP. Fr. II (parcialidades) dice que aplica cuando el CFF permita que la tasa de prórroga incluya actualización. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2007,
+   "prorroga": "0.75",
+   "articulo": "LIF 2007, art. 8o., fr. I",
+   "dofFecha": "2006-12-27",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4941633&fecha=27/12/2006",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2007/LIF_2007_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2008,
+   "prorroga": "0.75",
+   "articulo": "LIF 2008, art. 8o., fr. I",
+   "dofFecha": "2007-12-07",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5009514&fecha=07/12/2007",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2008/LIF_2008_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2009,
+   "prorroga": "0.75",
+   "articulo": "LIF 2009, art. 8o., fr. I",
+   "dofFecha": "2008-11-10",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5068123&fecha=10/11/2008",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2009/LIF_2009_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2010,
+   "prorroga": "0.75",
+   "articulo": "LIF 2010, art. 8o., fr. I",
+   "dofFecha": "2009-11-25",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5121417&fecha=25/11/2009",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2010/LIF_2010_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2011,
+   "prorroga": "0.75",
+   "articulo": "LIF 2011, art. 8o., fr. I",
+   "dofFecha": "2010-11-15",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5167295&fecha=15/11/2010",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2011/LIF_2011_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+  },
+  {
+   "anio": 2012,
+   "prorroga": "0.75",
+   "articulo": "LIF 2012, art. 8o., fr. I",
+   "dofFecha": "2011-11-16",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5219961&fecha=16/11/2011",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2012/LIF_2012_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF)."
+  },
+  {
+   "anio": 2013,
+   "prorroga": "0.75",
+   "articulo": "LIF 2013, art. 8o., fr. I",
+   "dofFecha": "2012-12-17",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5282544&fecha=17/12/2012",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2013/LIF_2013_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF)."
+  },
+  {
+   "anio": 2014,
+   "prorroga": "0.75",
+   "articulo": "LIF 2014, art. 8o., fr. I",
+   "dofFecha": "2013-11-20",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5322823&fecha=20/11/2013",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2014/LIF_2014_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). La LIF 2014 tuvo una reforma (DOF 14-07-2014) que no tocó el art. 8o., según el texto compilado de diputados."
+  },
+  {
+   "anio": 2015,
+   "prorroga": "0.75",
+   "articulo": "LIF 2015, art. 8o., fr. I",
+   "dofFecha": "2014-11-13",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5368103&fecha=13/11/2014",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2015/LIF_2015_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF)."
+  },
+  {
+   "anio": 2016,
+   "prorroga": "0.75",
+   "articulo": "LIF 2016, art. 8o., fr. I",
+   "dofFecha": "2015-11-18",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5415876&fecha=18/11/2015",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2016/LIF_2016_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF)."
+  },
+  {
+   "anio": 2017,
+   "prorroga": "0.75",
+   "articulo": "LIF 2017, art. 8o., fr. I",
+   "dofFecha": "2016-11-15",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5460968&fecha=15/11/2016",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2017/LIF_2017_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF)."
+  },
+  {
+   "anio": 2018,
+   "prorroga": "0.98",
+   "articulo": "LIF 2018, art. 8o., fr. I",
+   "dofFecha": "2017-11-15",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5504645&fecha=15/11/2017",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2018/LIF_2018_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF). Primer año con 0.98% (antes 0.75% desde 2006). Parcialidades suben a 1.26/1.53/1.82."
+  },
+  {
+   "anio": 2019,
+   "prorroga": "0.98",
+   "articulo": "LIF 2019, art. 8o., fr. I",
+   "dofFecha": "2018-12-28",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5547401&fecha=28/12/2018",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2019/LIF_2019_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2020,
+   "prorroga": "0.98",
+   "articulo": "LIF 2020, art. 8o., fr. I",
+   "dofFecha": "2019-11-25",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5579707&fecha=25/11/2019",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2020/LIF_2020_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2021,
+   "prorroga": "0.98",
+   "articulo": "LIF 2021, art. 8o., fr. I",
+   "dofFecha": "2020-11-25",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5605747&fecha=25/11/2020",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2021/LIF_2021_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2022,
+   "prorroga": "0.98",
+   "articulo": "LIF 2022, art. 8o., fr. I",
+   "dofFecha": "2021-11-12",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5635285&fecha=12/11/2021",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2022/LIF_2022_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2023,
+   "prorroga": "0.98",
+   "articulo": "LIF 2023, art. 8o., fr. I",
+   "dofFecha": "2022-11-14",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5671325&fecha=14/11/2022",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2023/LIF_2023_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2024,
+   "prorroga": "0.98",
+   "articulo": "LIF 2024, art. 8o., fr. I",
+   "dofFecha": "2023-11-13",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5708368&fecha=13/11/2023",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2024/LIF_2024_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF). La LIF 2024 tuvo una reforma (DOF 30-04-2024) que no tocó el art. 8o., según el texto compilado de diputados."
+  },
+  {
+   "anio": 2025,
+   "prorroga": "0.98",
+   "articulo": "LIF 2025, art. 8o., fr. I",
+   "dofFecha": "2024-12-19",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5745785&fecha=19/12/2024",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.98 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2025/LIF_2025_abro.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.98 x 1.5 = 1.47 (art. 21 CFF)."
+  },
+  {
+   "anio": 2026,
+   "prorroga": "1.38",
+   "articulo": "LIF 2026, art. 11, fr. I",
+   "dofFecha": "2025-11-07",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5772357&fecha=07/11/2025",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 1.38 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2026.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 1.38 x 1.5 = 2.07 (art. 21 CFF). Desde 2026 la disposición pasó al art. 11 (antes art. 8o.). La tasa base subió de 0.98 a 1.38, por lo que la mora queda en 2.07% mensual."
+  },
+  {
+   "anio": 2027,
+   "prorroga": "1.38",
+   "articulo": "LIF 2027, art. 11, fr. I",
+   "dofFecha": "2026-11-13",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5803757&fecha=13/11/2026",
+   "verificado": true,
+   "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 1.38 por ciento mensual sobre los saldos insolutos",
+   "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2027.pdf",
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 1.38 x 1.5 = 2.07 (art. 21 CFF). Desde 2026 la disposición pasó al art. 11 (antes art. 8o.). La tasa base subió de 0.98 a 1.38, por lo que la mora queda en 2.07% mensual."
+  }
+ ],
+ "meses": [
+  {
+   "mes": "2003-01",
+   "mora": "2.01",
+   "plazo": "1.34",
+   "titulo": "TASAS de recargos para el mes de enero de 2003",
+   "dofFecha": "2003-01-20",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=706075&fecha=20/01/2003",
+   "verificado": true,
+   "cita": "II. 2.01% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-02",
+   "mora": "2.15",
+   "plazo": "1.43",
+   "titulo": "TASAS de recargos para el mes de febrero de 2003",
+   "dofFecha": "2003-01-27",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=709495&fecha=27/01/2003",
+   "verificado": true,
+   "cita": "II. 2.15% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-03",
+   "mora": "1.94",
+   "plazo": "1.29",
+   "titulo": "TASAS de recargos para el mes de marzo de 2003",
+   "dofFecha": "2003-02-26",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=705269&fecha=26/02/2003",
+   "verificado": true,
+   "cita": "II. 1.94% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-04",
+   "mora": "2.07",
+   "plazo": "1.38",
+   "titulo": "TASAS de recargos para el mes de abril de 2003",
+   "dofFecha": "2003-03-24",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4922824&fecha=24/03/2003",
+   "verificado": true,
+   "cita": "II. 2.07% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-05",
+   "mora": "2.12",
+   "plazo": "1.41",
+   "titulo": "TASAS de recargos para el mes de mayo de 2003",
+   "dofFecha": "2003-05-08",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=695288&fecha=08/05/2003",
+   "verificado": true,
+   "cita": "II. 2.12% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-06",
+   "mora": "1.97",
+   "plazo": "1.31",
+   "titulo": "TASAS de recargos para el mes de junio de 2003",
+   "dofFecha": "2003-05-27",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=696317&fecha=27/05/2003",
+   "verificado": true,
+   "cita": "II. 1.97% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-07",
+   "mora": "1.76",
+   "plazo": "1.17",
+   "titulo": "TASAS de recargos para el mes de julio de 2003",
+   "dofFecha": "2003-07-01",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=727042&fecha=01/07/2003",
+   "verificado": true,
+   "cita": "II. 1.76% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-08",
+   "mora": "1.61",
+   "plazo": "1.07",
+   "titulo": "TASAS de recargos para el mes de agosto de 2003",
+   "dofFecha": "2003-07-31",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=693561&fecha=31/07/2003",
+   "verificado": true,
+   "cita": "II. 1.61% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-09",
+   "mora": "1.55",
+   "plazo": "1.03",
+   "titulo": "TASAS de recargos para el mes de septiembre de 2003",
+   "dofFecha": "2003-09-01",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=689840&fecha=01/09/2003",
+   "verificado": true,
+   "cita": "II. 1.55% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-10",
+   "mora": "1.52",
+   "plazo": "1.01",
+   "titulo": "TASAS de recargos para el mes de octubre de 2003",
+   "dofFecha": "2003-09-30",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=691074&fecha=30/09/2003",
+   "verificado": true,
+   "cita": "II. 1.52% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-11",
+   "mora": "1.52",
+   "plazo": "1.01",
+   "titulo": "TASAS de recargos para el mes de noviembre de 2003",
+   "dofFecha": "2003-11-10",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=687259&fecha=10/11/2003",
+   "verificado": true,
+   "cita": "II. 1.52% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2003-12",
+   "mora": "1.49",
+   "plazo": "0.99",
+   "titulo": "TASAS de recargos para el mes de diciembre de 2003",
+   "dofFecha": "2003-12-16",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=685420&fecha=16/12/2003",
+   "verificado": true,
+   "cita": "II. 1.49% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-01",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de enero de 2004",
+   "dofFecha": "2004-01-26",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=677350&fecha=26/01/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-02",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de febrero de 2004",
+   "dofFecha": "2004-02-11",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=675663&fecha=11/02/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-03",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de marzo de 2004",
+   "dofFecha": "2004-03-01",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=708290&fecha=01/03/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-04",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de abril de 2004",
+   "dofFecha": "2004-03-24",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=674590&fecha=24/03/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-05",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de mayo de 2004",
+   "dofFecha": "2004-05-17",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=678134&fecha=17/05/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-06",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de junio de 2004",
+   "dofFecha": "2004-05-28",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=671560&fecha=28/05/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-07",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de julio de 2004",
+   "dofFecha": "2004-06-29",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=669802&fecha=29/06/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-08",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de agosto de 2004",
+   "dofFecha": "2004-07-27",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=678903&fecha=27/07/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-09",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de septiembre de 2004",
+   "dofFecha": "2004-08-31",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=665662&fecha=31/08/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-10",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de octubre de 2004",
+   "dofFecha": "2004-11-19",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4921568&fecha=19/11/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal.",
+   "nota": "Publicada después del mes al que corresponde (DOF 19-11-2004)."
+  },
+  {
+   "mes": "2004-11",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de noviembre de 2004",
+   "dofFecha": "2004-11-22",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=694985&fecha=22/11/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2004-12",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de diciembre de 2004",
+   "dofFecha": "2004-11-30",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=714877&fecha=30/11/2004",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-01",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de enero de 2005",
+   "dofFecha": "2005-01-28",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=766640&fecha=28/01/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-02",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de febrero de 2005",
+   "dofFecha": "2005-02-28",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=788777&fecha=28/02/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-03",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de marzo de 2005",
+   "dofFecha": "2005-03-08",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=789523&fecha=08/03/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-04",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de abril de 2005",
+   "dofFecha": "2005-04-04",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=791615&fecha=04/04/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-05",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de mayo de 2005",
+   "dofFecha": "2005-05-03",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2035249&fecha=03/05/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-06",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de junio de 2005",
+   "dofFecha": "2005-05-31",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2043139&fecha=31/05/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-07",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de julio de 2005",
+   "dofFecha": "2005-06-29",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2080733&fecha=29/06/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-08",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de agosto de 2005",
+   "dofFecha": "2005-07-25",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2082611&fecha=25/07/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-09",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de septiembre de 2005",
+   "dofFecha": "2005-08-31",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2090759&fecha=31/08/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-10",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de octubre de 2005",
+   "dofFecha": "2005-10-03",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2093681&fecha=03/10/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-11",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de noviembre de 2005",
+   "dofFecha": "2005-11-03",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2097075&fecha=03/11/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  },
+  {
+   "mes": "2005-12",
+   "mora": "1.13",
+   "plazo": "0.75",
+   "titulo": "TASAS de recargos para el mes de diciembre de 2005. Al margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría de Hacienda y Crédito Público",
+   "dofFecha": "2005-12-09",
+   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=2101608&fecha=09/12/2005",
+   "verificado": true,
+   "cita": "II. 1.13% en los casos de mora y de intereses a cargo del fisco federal."
+  }
+ ]
+}
