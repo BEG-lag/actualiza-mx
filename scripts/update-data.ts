@@ -8,7 +8,9 @@
  *
  * It writes src/data/snapshot/<series>.json only when the API answers with a
  * well-formed series that is not shorter than the current snapshot, so a bad
- * upstream answer can never delete history. A one-line summary of what
+ * upstream answer can never delete history. A stored series that ends later
+ * than the API's (a value read in the DOF before indicadores-mx had it) is
+ * kept as it is until the API catches up. A one-line summary of what
  * changed goes to .cache/data-summary.txt for the commit message.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -87,6 +89,19 @@ export function toSnapshot(api: ApiSeries): Snapshot {
   return { series: api.series, api: `${BASE}/${api.series}/all.json`, last, count: observations.length, observations };
 }
 
+/**
+ * What to do with a downloaded series: `write` it, or `keep` the stored one
+ * because it has a more recent value. Throws when the download lost history.
+ */
+export function decidir(previous: Snapshot | null, snap: Snapshot): 'write' | 'keep' {
+  if (!previous) return 'write';
+  if (snap.last < previous.last && snap.count >= previous.count - 1) return 'keep';
+  if (snap.count < previous.count) {
+    throw new Error(`${snap.series}: the API returned ${snap.count} values, fewer than the ${previous.count} already stored`);
+  }
+  return 'write';
+}
+
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const changes: string[] = [];
@@ -98,8 +113,9 @@ async function main(): Promise<void> {
     const snap = toSnapshot(body);
     const file = resolve(OUT, `${id}.json`);
     const previous = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Snapshot) : null;
-    if (previous && snap.count < previous.count) {
-      throw new Error(`${id}: the API returned ${snap.count} values, fewer than the ${previous.count} already stored`);
+    if (decidir(previous, snap) === 'keep') {
+      console.log(`${id}: the API ends on ${snap.last}, the stored copy on ${previous?.last ?? ''}; kept`);
+      continue;
     }
     const text = `${JSON.stringify(snap, null, 1)}\n`;
     if (previous && readFileSync(file, 'utf8') === text) continue;
