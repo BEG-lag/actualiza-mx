@@ -65,10 +65,14 @@ const TABS: readonly Tab[] = ['act', 'int', 'mul'];
 const TEXT_KEYS = ['monto', 'venc', 'pago', 'manual', 'capital', 'desde', 'hasta', 'cantidad', 'fecha'] as const;
 const DATE_KEYS = new Set(['venc', 'pago', 'desde', 'hasta', 'fecha']);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const NUMBER_RE = /^\d{0,15}(\.\d{0,6})?$/;
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+/** Amounts go in the link as plain decimals; one that cannot be read goes empty. */
+function plain(raw: string): string {
+  return parseAmount(raw) ?? '';
 }
 
 /** Only the fields of the active tab go in the link. */
@@ -76,20 +80,20 @@ export function encodeState(s: FormState, locale: Locale): string {
   const p = new URLSearchParams();
   p.set('c', s.tab);
   if (s.tab === 'act') {
-    p.set('monto', s.monto);
+    p.set('monto', plain(s.monto));
     p.set('venc', s.venc);
     p.set('pago', s.pago);
     if (!s.rec) p.set('rec', '0');
     if (!s.tope) p.set('tope', '0');
-    if (s.manual !== '') p.set('manual', s.manual);
+    if (s.manual !== '') p.set('manual', plain(s.manual));
   } else if (s.tab === 'int') {
-    p.set('capital', s.capital);
+    p.set('capital', plain(s.capital));
     p.set('tipo', s.tipo);
     p.set('desde', s.desde);
     p.set('hasta', s.hasta);
     if (s.base === '360') p.set('base', '360');
   } else {
-    p.set('cantidad', s.cantidad);
+    p.set('cantidad', plain(s.cantidad));
     p.set('unidad', s.unidad);
     p.set('fecha', s.fecha);
     if (s.zona !== 'general') p.set('zona', s.zona);
@@ -108,7 +112,8 @@ export function decodeState(search: string, today: string): FormState | null {
   for (const key of TEXT_KEYS) {
     const v = p.get(key);
     if (v === null) continue;
-    if (DATE_KEYS.has(key) ? DATE_RE.test(v) : NUMBER_RE.test(v)) text[key] = v;
+    const clean = DATE_KEYS.has(key) ? (DATE_RE.test(v) ? v : null) : parseAmount(v);
+    if (clean !== null) text[key] = clean;
   }
   return {
     ...base,
@@ -127,9 +132,18 @@ export function decodeLocale(search: string): Locale {
   return new URLSearchParams(search).get('lang') === 'en' ? 'en' : 'es';
 }
 
-/** Accepts "12,345.67", "12345.67" and "$ 12 345": returns a plain decimal or null. */
-export function parseAmount(raw: string): string | null {
-  const s = raw.replace(/[$\s,]/g, '');
-  if (s === '') return null;
-  return /^\d+(\.\d+)?$/.test(s) ? s : null;
+const AMOUNT_RE = /^\$?\s*(\d+|\d{1,3}(?:,\d{3})+|\d{1,3}(?:\s\d{3})+)(?:\.(\d+))?$/;
+
+/**
+ * Accepts "12,345.67", "12345.67" and "$ 12 345": returns a plain decimal or
+ * null. The decimal mark is the point; commas and spaces only separate
+ * thousands, in groups of three. Anything that reads two ways ("10,5",
+ * "1.234,56") is null, so the caller can ask instead of guessing.
+ */
+export function parseAmount(raw: string, maxDecimals = 6): string | null {
+  const m = AMOUNT_RE.exec(raw.trim());
+  const whole = m?.[1]?.replace(/[,\s]/g, '');
+  const decimals = m?.[2] ?? '';
+  if (whole === undefined || whole.length > 15 || decimals.length > maxDecimals) return null;
+  return decimals === '' ? whole : `${whole}.${decimals}`;
 }

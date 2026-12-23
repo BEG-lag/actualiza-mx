@@ -17,13 +17,16 @@ import {
   convertirMulta,
   DATASET,
   datasetFromApi,
+  fechaDeLaCopia,
   lastInpcMonth,
   SERIES_IDS,
+  seriesEnVivo,
   todayInMexicoCity,
   type Dataset,
   type Locale,
   type SeriesId,
 } from '../../src/index.ts';
+import { textoDatos } from './datos.ts';
 import { isUiKey, t, type UiKey } from './i18n.ts';
 import { renderActualizacion, renderEmpty, renderInteres, renderMulta } from './render.ts';
 import { decodeLocale, decodeState, empty, encodeState, example, parseAmount, type FormState, type Tab } from './state.ts';
@@ -47,7 +50,7 @@ const fromUrl = decodeState(location.search, today);
 let state: FormState = fromUrl ?? example(today);
 let showingExample = fromUrl === null;
 let data: Dataset = DATASET;
-let dataIsLive = false;
+let estadoDatos: 'consultando' | 'listo' = 'consultando';
 
 let announceTimer: ReturnType<typeof setTimeout> | undefined;
 function announce(text: string): void {
@@ -97,7 +100,13 @@ function renderSources(): void {
 }
 
 function renderDataStatus(): void {
-  dataStatus.textContent = `${t(locale, dataIsLive ? 'data.live' : 'data.snapshot')} · ${t(locale, 'data.inpc')} ${lastInpcMonth(data.inpc)}`;
+  dataStatus.textContent = textoDatos(locale, {
+    estado: estadoDatos,
+    enVivo: seriesEnVivo(data),
+    consultado: today,
+    copia: fechaDeLaCopia(),
+    inpcHasta: lastInpcMonth(data.inpc),
+  });
 }
 
 // ------------------------------------------------------------------ form
@@ -179,7 +188,7 @@ function update(): void {
   if (!showingExample) history.replaceState(null, '', encodeState(state, locale));
   try {
     if (state.tab === 'act') {
-      const monto = parseAmount(state.monto);
+      const monto = parseAmount(state.monto, 2);
       if (monto === null) {
         fail(t(locale, 'error.amount'));
         return;
@@ -203,9 +212,9 @@ function update(): void {
         ...(manual === null ? {} : { tasaFaltantes: manual }),
       });
       resultBody.replaceChildren(renderActualizacion(r, locale));
-      announce(`${t(locale, 'act.total')}: ${r.totalAPagar.formatted}`);
+      announce(r.totalAPagar ? `${t(locale, 'act.total')}: ${r.totalAPagar.formatted}` : t(locale, 'act.noTotal'));
     } else if (state.tab === 'int') {
-      const capital = parseAmount(state.capital);
+      const capital = parseAmount(state.capital, 2);
       if (capital === null) {
         fail(t(locale, 'error.amount'));
         return;
@@ -226,7 +235,7 @@ function update(): void {
     } else {
       const cantidad = parseAmount(state.cantidad);
       if (cantidad === null) {
-        fail(t(locale, 'error.amount'));
+        fail(t(locale, 'error.quantity'));
         return;
       }
       if (state.fecha === '') {
@@ -252,7 +261,10 @@ function update(): void {
 
 // ------------------------------------------------------------------ live data
 
-/** Newer values from the indicadores-mx API; the bundled copy stays if anything fails. */
+/**
+ * Newer values from the indicadores-mx API, asked for on every visit without
+ * the browser's cache; the bundled copy stays if anything fails.
+ */
 async function loadLive(): Promise<void> {
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -261,19 +273,19 @@ async function loadLive(): Promise<void> {
   try {
     const entries = await Promise.all(
       SERIES_IDS.map(async (id): Promise<[SeriesId, unknown]> => {
-        const res = await fetch(`${API_BASE}/${id}/all.json`, { signal: controller.signal });
+        const res = await fetch(`${API_BASE}/${id}/all.json`, { signal: controller.signal, cache: 'no-cache' });
         if (!res.ok) throw new Error(`${id}: ${res.status}`);
         return [id, await res.json()];
       }),
     );
     data = datasetFromApi(Object.fromEntries(entries));
-    dataIsLive = true;
-    renderDataStatus();
     update();
   } catch {
     // Offline or the API changed: keep the bundled snapshot.
   } finally {
     clearTimeout(timer);
+    estadoDatos = 'listo';
+    renderDataStatus();
   }
 }
 

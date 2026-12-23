@@ -1,5 +1,7 @@
-import type { ActualizacionResult, InteresResult, Locale, MultaResult, Notice } from '../../src/index.ts';
+import type { ActualizacionResult, IndiceUsado, InteresResult, Lectura, Locale, MultaResult, Notice } from '../../src/index.ts';
 import { t } from './i18n.ts';
+import type { Tab } from './state.ts';
+import { supuestos } from './supuestos.ts';
 
 type Child = Node | string | null | false | undefined;
 
@@ -90,8 +92,50 @@ function notices(list: readonly Notice[], locale: Locale): HTMLElement | null {
   );
 }
 
-function tail(locale: Locale): HTMLElement[] {
+/** Other readings of the law and the total each one gives. */
+function readings(list: readonly Lectura[], locale: Locale): HTMLElement | null {
+  if (list.length === 0) return null;
+  const months = locale === 'en' ? 'months' : 'meses';
+  return h(
+    'section',
+    { class: 'notices', 'aria-labelledby': 'readings-title' },
+    h('h3', { id: 'readings-title' }, t(locale, 'readings.title')),
+    h(
+      'ul',
+      {},
+      ...list.map((l) =>
+        h(
+          'li',
+          {},
+          `${locale === 'en' ? l.en : l.es} `,
+          h('strong', {}, `${t(locale, 'act.total')}: ${l.totalAPagar.formatted}`),
+          ` (${[`factor ${l.factor}`, l.meses === null ? null : `${l.meses} ${months}, ${l.tasaTotal ?? ''}%`].filter((x) => x !== null).join('; ')}).`,
+        ),
+      ),
+    ),
+    h('p', { class: 'hint' }, t(locale, 'readings.note')),
+  );
+}
+
+function assumptions(tab: Tab, locale: Locale): HTMLElement {
+  return h(
+    'details',
+    { class: 'tax' },
+    h('summary', {}, t(locale, 'assumptions.title')),
+    h('div', { class: 'notices' }, h('ul', {}, ...supuestos(locale, tab).map((s) => h('li', {}, s)))),
+  );
+}
+
+/** "2026-11: 148.176 (DOF 2026-12-10)", linked to the note that published it. */
+function indexFact(i: IndiceUsado | null, locale: Locale): Child {
+  if (!i) return t(locale, 'act.sameMonth');
+  const published = i.publicado === null ? t(locale, 'act.publishedNA') : `${t(locale, 'act.published')} ${i.publicado}`;
+  return link(i.urlPublicacion ?? i.fuente.url, `${i.mes}: ${i.valor} (${published})`);
+}
+
+function tail(tab: Tab, locale: Locale): HTMLElement[] {
   return [
+    assumptions(tab, locale),
     h(
       'div',
       { class: 'actions' },
@@ -121,7 +165,10 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
     { label: t(locale, 'act.rowMonto'), basis: [], amount: r.monto.formatted },
     {
       label: t(locale, 'act.rowAct'),
-      formula: `INPC ${recent.mes} ${recent.valor} ÷ INPC ${old.mes} ${old.valor} = ${r.factorCalculado.slice(0, 10)} → ${r.factor}`,
+      formula:
+        recent && old
+          ? `INPC ${recent.mes} ${recent.valor} ÷ INPC ${old.mes} ${old.valor} = ${r.factorCalculado.slice(0, 10)} → ${r.factor}`
+          : t(locale, 'act.sameMonth'),
       basis: ['CFF, art. 17-A', 'CFF, art. 21'],
       amount: r.actualizacion.formatted,
     },
@@ -136,7 +183,7 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
   if (rec !== null && recAmount !== null) {
     rows.push({
       label: t(locale, 'act.rowRec'),
-      formula: `${r.montoActualizado.formatted} × ${rec.tasaTotal}% (${rec.meses} × ${locale === 'en' ? 'monthly rate' : 'tasa mensual'})`,
+      formula: `${r.montoActualizado.formatted} × ${rec.tasaTotal}% (${rec.meses} × ${locale === 'en' ? 'monthly rate' : 'tasa mensual'}${rec.importe ? '' : `, ${t(locale, 'act.partialRate')}`})`,
       basis: [
         'CFF, art. 21',
         locale === 'en' ? 'Ley de Ingresos de la Federación of each year' : 'Ley de Ingresos de la Federación de cada año',
@@ -145,8 +192,12 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
     });
   }
   rows.push(
-    { label: t(locale, 'act.rowTotal'), basis: [], amount: r.total.formatted, strong: true },
-    { label: t(locale, 'act.rowPagar'), basis: ['CFF, art. 20'], amount: r.totalAPagar.formatted },
+    { label: t(locale, 'act.rowTotal'), basis: [], amount: r.total?.formatted ?? t(locale, 'act.noTotal'), strong: true },
+    {
+      label: t(locale, 'act.rowPagar'),
+      basis: [locale === 'en' ? 'CFF, art. 20, tenth paragraph' : 'CFF, art. 20, décimo párrafo'],
+      amount: r.totalAPagar?.formatted ?? t(locale, 'act.noTotal'),
+    },
   );
 
   const detail =
@@ -213,19 +264,26 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
       : null;
 
   return fragment([
-    totalCard(t(locale, 'act.total'), r.totalAPagar.formatted, `${t(locale, 'act.totalExact')}: ${r.total.formatted}`),
+    r.total && r.totalAPagar
+      ? totalCard(t(locale, 'act.total'), r.totalAPagar.formatted, `${t(locale, 'act.totalExact')}: ${r.total.formatted}`)
+      : totalCard(
+          t(locale, 'act.total'),
+          t(locale, 'act.noTotal'),
+          `${t(locale, 'act.noTotalSub')} ${(rec?.faltantes ?? []).join(', ')}. ${t(locale, 'act.rowActualizado')}: ${r.montoActualizado.formatted}.`,
+        ),
     facts(
       [
         [t(locale, 'act.factor'), r.factor],
-        [t(locale, 'act.inpcOld'), link(old.fuente.url, `${old.mes}: ${old.valor}`)],
-        [t(locale, 'act.inpcNew'), link(recent.fuente.url, `${recent.mes}: ${recent.valor}`)],
-        rec !== null ? [t(locale, 'act.months'), `${rec.meses} · ${rec.tasaTotal}%`] : null,
+        [t(locale, 'act.inpcOld'), indexFact(old, locale)],
+        [t(locale, 'act.inpcNew'), indexFact(recent, locale)],
+        rec !== null ? [t(locale, 'act.months'), `${rec.meses} · ${rec.tasaTotal}%${rec.importe ? '' : ` (${t(locale, 'act.partialRate')})`}`] : null,
       ].filter((x): x is [string, Child] => x !== null),
     ),
     breakdown(rows, locale),
     detail,
     notices(r.avisos, locale),
-    ...tail(locale),
+    readings(r.lecturas, locale),
+    ...tail('act', locale),
   ]);
 }
 
@@ -252,13 +310,13 @@ export function renderInteres(r: InteresResult, locale: Locale): DocumentFragmen
       locale,
     ),
     notices(r.avisos, locale),
-    ...tail(locale),
+    ...tail('int', locale),
   ]);
 }
 
 export function renderMulta(r: MultaResult, locale: Locale): DocumentFragment {
   const unit = r.unidad === 'uma' ? t(locale, 'mul.unitUma') : t(locale, 'mul.unitSm');
-  const valid = `${t(locale, 'mul.from')} ${r.vigenteDesde} ${t(locale, 'mul.to')} ${r.vigenteHasta ?? t(locale, 'mul.open')}`;
+  const valid = `${t(locale, 'mul.from')} ${r.vigenteDesde} ${t(locale, 'mul.to')} ${r.vigenteHasta}`;
   const basis =
     r.unidad === 'uma'
       ? [locale === 'en' ? 'CPEUM, art. 26, section B' : 'CPEUM, art. 26, apartado B', 'Ley para Determinar el Valor de la UMA']
@@ -283,7 +341,7 @@ export function renderMulta(r: MultaResult, locale: Locale): DocumentFragment {
       locale,
     ),
     notices(r.avisos, locale),
-    ...tail(locale),
+    ...tail('mul', locale),
   ]);
 }
 
