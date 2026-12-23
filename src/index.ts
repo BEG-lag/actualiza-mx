@@ -7,6 +7,7 @@ export {
   type ActualizacionInput,
   type ActualizacionResult,
   type IndiceUsado,
+  type Lectura,
   type MesDeRecargo,
   type RecargosResult,
 } from './actualizacion.ts';
@@ -24,13 +25,18 @@ export {
   API_BASE,
   DATASET,
   datasetFromApi,
+  fechaDeLaCopia,
   inpcOf,
   lastInpcMonth,
+  publicacionInpc,
+  seriesEnVivo,
   seriesFromApi,
   SERIES_IDS,
   valueOn,
+  vigenteHasta,
   type Dataset,
   type Observation,
+  type PublicacionInpc,
   type Series,
   type SeriesId,
 } from './data/indicadores.ts';
@@ -45,7 +51,18 @@ export {
   type TasaRecargosMensual,
 } from './data/recargos.ts';
 export { CCF, CCO, CFF, DESINDEXACION, type StatuteVersion } from './legal.ts';
-export { addDays, addMonths, daysBetween, DateInputError, shiftMonth, todayInMexicoCity } from './dates.ts';
+export {
+  addDays,
+  addMonths,
+  daysBetween,
+  DateInputError,
+  esInhabilCff,
+  shiftMonth,
+  siguienteDiaHabilDePago,
+  siguienteHabilCff,
+  todayInMexicoCity,
+  weekday,
+} from './dates.ts';
 export { formatCentavos, formatPesos, money, type Money } from './money.ts';
 export { CalculationInputError, type Locale, type Notice } from './notices.ts';
 export { q, Rational, type Decimalish } from './rational.ts';

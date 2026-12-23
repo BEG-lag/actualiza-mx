@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DATASET, datasetFromApi, inpcOf, lastInpcMonth, seriesFromApi, valueOn } from '../src/index.ts';
+import { decidir, type Snapshot } from '../scripts/update-data.ts';
 
 /** Shape of a v1/{series}/all.json file of indicadores-mx, as served. */
 const API_INPC = {
@@ -57,10 +58,22 @@ describe('indicadores-mx API files', () => {
 
   it('looks up values in force and INPC months', () => {
     expect(valueOn(DATASET['uma-diaria'], '2016-01-27')).toBeNull();
-    expect(valueOn(DATASET['uma-diaria'], '2099-01-01')?.value).toBe('117.31');
+    // The last UMA in the data ends on January 31 of the next year (UMA law, art. 5); it is not extended.
+    expect(valueOn(DATASET['uma-diaria'], '2099-01-01')).toBeNull();
     expect(valueOn(DATASET['salario-minimo-area-c'], '2013-01-01')).toBeNull();
     expect(inpcOf(DATASET.inpc, '2002-12')).toBeNull();
     expect(inpcOf(DATASET.inpc, '2026-11')?.value).toBe('148.176');
     expect(lastInpcMonth({ id: 'inpc', observations: [] })).toBe('');
+  });
+});
+
+describe('scripts/update-data.ts', () => {
+  const snap = (last: string, count: number): Snapshot => ({ series: 's', api: '', last, count, observations: [] });
+  it('keeps a stored value the API does not have yet, and refuses a series that lost history', () => {
+    expect(decidir(null, snap('2026-01-01', 13))).toBe('write');
+    expect(decidir(snap('2027-01-01', 14), snap('2026-01-01', 13))).toBe('keep');
+    expect(decidir(snap('2027-01-01', 14), snap('2027-01-01', 14))).toBe('write');
+    expect(() => decidir(snap('2027-01-01', 14), snap('2027-01-01', 13))).toThrow(/fewer/);
+    expect(() => decidir(snap('2027-01-01', 14), snap('2020-01-01', 6))).toThrow(/fewer/);
   });
 });

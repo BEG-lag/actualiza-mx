@@ -14,6 +14,8 @@ import smZlfnJson from './snapshot/salario-minimo-zlfn.json' with { type: 'json'
 import smAJson from './snapshot/salario-minimo-area-a.json' with { type: 'json' };
 import smBJson from './snapshot/salario-minimo-area-b.json' with { type: 'json' };
 import smCJson from './snapshot/salario-minimo-area-c.json' with { type: 'json' };
+import inpcDofJson from './inpc-dof.json' with { type: 'json' };
+import { addDays } from '../dates.ts';
 
 export const API_BASE = 'https://beg-lag.github.io/indicadores-mx/v1';
 
@@ -122,8 +124,9 @@ export function seriesFromApi(id: SeriesId, body: unknown): Series {
 }
 
 /**
- * Builds a dataset from API files, keeping the bundled snapshot for any
- * series that is missing or shorter than the snapshot.
+ * Builds a dataset from API files. For each series the copy with the most
+ * recent value wins, whole: the two are never mixed. The bundled snapshot
+ * stays when the API series is missing, ends earlier or is shorter.
  */
 export function datasetFromApi(files: Partial<Record<SeriesId, unknown>>, base: Dataset = DATASET): Dataset {
   const out = { ...base } as Record<SeriesId, Series>;
@@ -131,9 +134,41 @@ export function datasetFromApi(files: Partial<Record<SeriesId, unknown>>, base: 
     const body = files[id];
     if (body === undefined) continue;
     const series = seriesFromApi(id, body);
-    if (series.observations.length >= base[id].observations.length) out[id] = series;
+    const last = series.observations.at(-1)?.date ?? '';
+    const baseLast = base[id].observations.at(-1)?.date ?? '';
+    if (last >= baseLast && series.observations.length >= base[id].observations.length) out[id] = series;
   }
   return out;
+}
+
+/** Series of `data` that did not come from the bundled snapshot. */
+export function seriesEnVivo(data: Dataset): SeriesId[] {
+  return SERIES_IDS.filter((id) => data[id] !== DATASET[id]);
+}
+
+/** Date of the latest DOF publication in the bundled snapshot. */
+export function fechaDeLaCopia(data: Dataset = DATASET): string {
+  let last = '';
+  for (const id of SERIES_IDS) {
+    for (const o of data[id].observations) if (o.dofDate !== undefined && o.dofDate > last) last = o.dofDate;
+  }
+  return last;
+}
+
+/**
+ * Last day a value is in force. When the data does not say it: the day before
+ * the next value or, for the last one, the end of its period by law. The UMA
+ * takes effect on February 1 (Ley para Determinar el Valor de la UMA, art. 5)
+ * and the minimum wage is fixed for each year from January 1 (LFT, art. 570).
+ * So an old value is never applied to a period that has its own.
+ */
+export function vigenteHasta(series: Series, o: Observation): string {
+  if (o.validTo !== undefined) return o.validTo;
+  const next = series.observations.find((x) => x.date > o.date);
+  if (next) return addDays(next.date, -1);
+  const year = Number(o.date.slice(0, 4));
+  if (series.id !== 'uma-diaria') return `${year}-12-31`;
+  return o.date.slice(5) < '02-01' ? `${year}-01-31` : `${year + 1}-01-31`;
 }
 
 /** The observation in force on `date` ("YYYY-MM-DD") of a series with validity ranges. */
@@ -143,8 +178,24 @@ export function valueOn(series: Series, date: string): Observation | null {
     if (o.date <= date) found = o;
     else break;
   }
-  if (found?.validTo !== undefined && found.validTo < date) return null;
-  return found;
+  return found !== null && vigenteHasta(series, found) >= date ? found : null;
+}
+
+export interface PublicacionInpc {
+  /** Day the DOF published the index ("YYYY-MM-DD"). */
+  readonly fecha: string;
+  readonly url?: string;
+}
+
+const INPC_DOF: Readonly<Record<string, { fecha: string; nota: number } | undefined>> = inpcDofJson.meses;
+
+/** When the DOF published the INPC of a month, or null if it is not known. */
+export function publicacionInpc(o: Observation): PublicacionInpc | null {
+  if (o.dofDate !== undefined) return { fecha: o.dofDate, ...(o.url === undefined ? {} : { url: o.url }) };
+  const p = INPC_DOF[o.date];
+  if (!p) return null;
+  const [y = '', m = '', d = ''] = p.fecha.split('-');
+  return { fecha: p.fecha, url: `https://dof.gob.mx/nota_detalle.php?codigo=${p.nota}&fecha=${d}/${m}/${y}` };
 }
 
 /** The INPC of a month ("YYYY-MM"), or null if it is not in the series. */

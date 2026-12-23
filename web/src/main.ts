@@ -17,16 +17,32 @@ import {
   convertirMulta,
   DATASET,
   datasetFromApi,
+  DateInputError,
+  fechaDeLaCopia,
   lastInpcMonth,
   SERIES_IDS,
+  seriesEnVivo,
   todayInMexicoCity,
   type Dataset,
   type Locale,
   type SeriesId,
 } from '../../src/index.ts';
+import { textoDatos } from './datos.ts';
 import { isUiKey, t, type UiKey } from './i18n.ts';
 import { renderActualizacion, renderEmpty, renderInteres, renderMulta } from './render.ts';
-import { decodeLocale, decodeState, empty, encodeState, example, parseAmount, type FormState, type Tab } from './state.ts';
+import {
+  decodeLocale,
+  decodeState,
+  empty,
+  encodeState,
+  example,
+  linkState,
+  pageUrl,
+  parseAmount,
+  parseRate,
+  type FormState,
+  type Tab,
+} from './state.ts';
 
 function $<T extends HTMLElement>(sel: string, type: new () => T): T {
   const el = document.querySelector(sel);
@@ -42,12 +58,13 @@ const dataStatus = $('#data-status', HTMLParagraphElement);
 const live = $('#live', HTMLParagraphElement);
 
 const today = todayInMexicoCity();
-let locale: Locale = decodeLocale(location.search);
-const fromUrl = decodeState(location.search, today);
+const link = linkState(location.hash, location.search);
+let locale: Locale = decodeLocale(link);
+const fromUrl = decodeState(link, today);
 let state: FormState = fromUrl ?? example(today);
 let showingExample = fromUrl === null;
 let data: Dataset = DATASET;
-let dataIsLive = false;
+let estadoDatos: 'consultando' | 'listo' = 'consultando';
 
 let announceTimer: ReturnType<typeof setTimeout> | undefined;
 function announce(text: string): void {
@@ -97,7 +114,13 @@ function renderSources(): void {
 }
 
 function renderDataStatus(): void {
-  dataStatus.textContent = `${t(locale, dataIsLive ? 'data.live' : 'data.snapshot')} · ${t(locale, 'data.inpc')} ${lastInpcMonth(data.inpc)}`;
+  dataStatus.textContent = textoDatos(locale, {
+    estado: estadoDatos,
+    enVivo: seriesEnVivo(data),
+    consultado: today,
+    copia: fechaDeLaCopia(),
+    inpcHasta: lastInpcMonth(data.inpc),
+  });
 }
 
 // ------------------------------------------------------------------ form
@@ -176,10 +199,11 @@ function fail(message: string): void {
 function update(): void {
   exampleNote.hidden = !showingExample;
   errorBox.hidden = true;
-  if (!showingExample) history.replaceState(null, '', encodeState(state, locale));
+  // The data goes behind "#", which the browser does not send. Links with "?" are rewritten here.
+  if (!showingExample) history.replaceState(null, '', pageUrl(location.pathname, encodeState(state, locale)));
   try {
     if (state.tab === 'act') {
-      const monto = parseAmount(state.monto);
+      const monto = parseAmount(state.monto, 2);
       if (monto === null) {
         fail(t(locale, 'error.amount'));
         return;
@@ -188,7 +212,7 @@ function update(): void {
         fail(t(locale, 'error.date'));
         return;
       }
-      const manual = state.manual === '' ? null : parseAmount(state.manual);
+      const manual = state.manual === '' ? null : parseRate(state.manual);
       if (state.manual !== '' && manual === null) {
         fail(t(locale, 'error.manual'));
         return;
@@ -203,9 +227,9 @@ function update(): void {
         ...(manual === null ? {} : { tasaFaltantes: manual }),
       });
       resultBody.replaceChildren(renderActualizacion(r, locale));
-      announce(`${t(locale, 'act.total')}: ${r.totalAPagar.formatted}`);
+      announce(r.totalAPagar ? `${t(locale, r.recargos === null ? 'act.totalSinRec' : 'act.total')}: ${r.totalAPagar.formatted}` : t(locale, 'act.noTotal'));
     } else if (state.tab === 'int') {
-      const capital = parseAmount(state.capital);
+      const capital = parseAmount(state.capital, 2);
       if (capital === null) {
         fail(t(locale, 'error.amount'));
         return;
@@ -226,7 +250,7 @@ function update(): void {
     } else {
       const cantidad = parseAmount(state.cantidad);
       if (cantidad === null) {
-        fail(t(locale, 'error.amount'));
+        fail(t(locale, 'error.quantity'));
         return;
       }
       if (state.fecha === '') {
@@ -243,7 +267,7 @@ function update(): void {
       return;
     }
     if (e instanceof RangeError) {
-      fail(e.message);
+      fail(e instanceof DateInputError ? t(locale, 'error.badDate') : e.message);
       return;
     }
     throw e;
@@ -252,7 +276,10 @@ function update(): void {
 
 // ------------------------------------------------------------------ live data
 
-/** Newer values from the indicadores-mx API; the bundled copy stays if anything fails. */
+/**
+ * Newer values from the indicadores-mx API, asked for on every visit without
+ * the browser's cache; the bundled copy stays if anything fails.
+ */
 async function loadLive(): Promise<void> {
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -261,19 +288,19 @@ async function loadLive(): Promise<void> {
   try {
     const entries = await Promise.all(
       SERIES_IDS.map(async (id): Promise<[SeriesId, unknown]> => {
-        const res = await fetch(`${API_BASE}/${id}/all.json`, { signal: controller.signal });
+        const res = await fetch(`${API_BASE}/${id}/all.json`, { signal: controller.signal, cache: 'no-cache' });
         if (!res.ok) throw new Error(`${id}: ${res.status}`);
         return [id, await res.json()];
       }),
     );
     data = datasetFromApi(Object.fromEntries(entries));
-    dataIsLive = true;
-    renderDataStatus();
     update();
   } catch {
     // Offline or the API changed: keep the bundled snapshot.
   } finally {
     clearTimeout(timer);
+    estadoDatos = 'listo';
+    renderDataStatus();
   }
 }
 
@@ -321,8 +348,14 @@ resultBody.addEventListener('click', (e) => {
   const target = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
   if (!target) return;
   if (target.dataset['action'] === 'print') window.print();
+  if (target.dataset['action'] === 'notices') {
+    // A button and not a "#" link: the address holds the calculation.
+    const title = $('#notices-title', HTMLHeadingElement);
+    title.focus({ preventScroll: true });
+    title.scrollIntoView();
+  }
   if (target.dataset['action'] === 'copy') {
-    const url = `${location.origin}${location.pathname}${encodeState(state, locale)}`;
+    const url = `${location.origin}${pageUrl(location.pathname, encodeState(state, locale))}`;
     const done = (): void => {
       target.textContent = t(locale, 'actions.copied');
       setTimeout(() => (target.textContent = t(locale, 'actions.copy')), 2000);
@@ -341,6 +374,22 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   for (const d of openedForPrint) d.open = false;
   openedForPrint = [];
+});
+
+// A link pasted into the open page only changes what follows "#", so the browser does not reload it.
+window.addEventListener('hashchange', () => {
+  const s = decodeState(linkState(location.hash, ''), today);
+  if (s === null) {
+    // Another anchor of the page ("Skip to the result"): put the data back in the address.
+    update();
+    return;
+  }
+  state = s;
+  showingExample = false;
+  locale = decodeLocale(linkState(location.hash, ''));
+  writeForm(state);
+  applyI18n();
+  update();
 });
 
 // ------------------------------------------------------------------ boot

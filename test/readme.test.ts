@@ -12,7 +12,7 @@ describe('README examples match the library', () => {
     `r.recargos?.meses;           // ${r.recargos?.meses ?? ''}`,
     `r.recargos?.tasaTotal;       // '${r.recargos?.tasaTotal ?? ''}'`,
     `r.recargos?.importe?.formatted; // '${r.recargos?.importe?.formatted ?? ''}'`,
-    `r.totalAPagar.formatted;     // '${r.totalAPagar.formatted}'`,
+    `r.totalAPagar?.formatted;    // '${r.totalAPagar?.formatted ?? ''}'`,
     `.interes.formatted;        // '${calcularInteresLegal({ capital: '100000', tipo: 'civil', desde: '2025-01-15', hasta: '2025-07-15' }).interes.formatted}'`,
     `pesos.formatted; // '${convertirMulta({ cantidad: '100', unidad: 'uma', fecha: '2026-03-10' }).pesos.formatted}'`,
     `pesos.formatted; // '${convertirMulta({ cantidad: '30', unidad: 'auto', fecha: '2010-05-05' }).pesos.formatted}'`,

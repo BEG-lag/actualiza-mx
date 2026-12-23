@@ -120,3 +120,58 @@ export function addMonths(date: string, n: number): string {
 export function todayInMexicoCity(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(now);
 }
+
+/** Day of the week: 0 Sunday to 6 Saturday. */
+export function weekday(date: string): number {
+  return (((dayNumber(date) + 4) % 7) + 7) % 7; // 1970-01-01 was a Thursday
+}
+
+/** Date of the n-th Monday of a month. */
+function nthMonday(year: number, month: number, n: number): string {
+  const first = formatDate({ year, month, day: 1 });
+  return addDays(first, ((8 - weekday(first)) % 7) + 7 * (n - 1));
+}
+
+/**
+ * First day the Monday holidays apply. Until then art. 12 listed February 5,
+ * March 21 and November 20 themselves. Decree published in the DOF on
+ * 2006-06-28, in force the next day (its only general transitory article):
+ * https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref35_28jun06.pdf
+ */
+const LUNES_FESTIVOS = '2006-06-29';
+
+/**
+ * Non-business day under CFF art. 12, first paragraph: Saturdays, Sundays and
+ * the holidays it listed on that date. It does not know the days the tax
+ * offices or the banks close for other reasons.
+ */
+export function esInhabilCff(date: string): boolean {
+  const w = weekday(date);
+  if (w === 0 || w === 6) return true;
+  const { year, month } = parseDate(date);
+  const md = date.slice(5);
+  if (['01-01', '05-01', '05-05', '09-16', '12-25'].includes(md)) return true;
+  // December 1 every six years, for the change of president, up to 2018: the
+  // 2024 one was on October 1, a day the article does not list.
+  if (md === '12-01' && year <= 2018 && (2018 - year) % 6 === 0) return true;
+  if (date < LUNES_FESTIVOS) return ['02-05', '03-21', '11-20'].includes(md);
+  if (month === 2) return date === nthMonday(year, 2, 1);
+  if (month === 3 || month === 11) return date === nthMonday(year, month, 3);
+  return false;
+}
+
+/** The date itself if it is a business day (CFF art. 12), or the next one. */
+export function siguienteHabilCff(date: string): string {
+  let d = date;
+  while (esInhabilCff(d)) d = addDays(d, 1);
+  return d;
+}
+
+/**
+ * Last day to pay a contribution at an authorized bank when the term ends on
+ * `date` (CFF art. 12, fifth paragraph): a non-business day or a Friday moves
+ * to the next business day.
+ */
+export function siguienteDiaHabilDePago(date: string): string {
+  return siguienteHabilCff(weekday(date) === 5 ? addDays(date, 1) : date);
+}

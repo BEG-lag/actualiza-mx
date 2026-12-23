@@ -1,3 +1,4 @@
+import { CalculationInputError } from './notices.ts';
 import { Rational } from './rational.ts';
 
 /**
@@ -28,7 +29,10 @@ export function formatCentavos(centavos: bigint): string {
 
 export function moneyFromCentavos(centavos: bigint): Money {
   if (centavos > BigInt(Number.MAX_SAFE_INTEGER) || centavos < -BigInt(Number.MAX_SAFE_INTEGER)) {
-    throw new RangeError('Money: amount out of range');
+    throw new CalculationInputError(
+      'La cantidad es demasiado grande: la calculadora llega a 90 billones de pesos ($90,071,992,547,409.91).',
+      'The amount is too large: the calculator goes up to 90 trillion pesos ($90,071,992,547,409.91).',
+    );
   }
   const negative = centavos < 0n;
   const abs = negative ? -centavos : centavos;

@@ -103,8 +103,8 @@ describe('calcularActualizacion (worked by hand)', () => {
       fechaPago: '2026-12-14',
       tablaTasas: T_ALL,
     });
-    expect(r.indiceAntiguo.mes).toBe('2025-01');
-    expect(r.indiceReciente.mes).toBe('2026-11');
+    expect(r.indiceAntiguo?.mes).toBe('2025-01');
+    expect(r.indiceReciente?.mes).toBe('2026-11');
     expect(r.factor).toBe('1.0710');
     expect(r.montoActualizado.amount).toBe('10710.00');
     expect(r.actualizacion.amount).toBe('710.00');
@@ -115,8 +115,8 @@ describe('calcularActualizacion (worked by hand)', () => {
     expect(r.recargos?.detalle[11]?.tasaMora).toBe('2.07');
     expect(r.recargos?.tasaTotal).toBe('38.94');
     expect(r.recargos?.importe?.amount).toBe('4170.47');
-    expect(r.total.amount).toBe('14880.47');
-    expect(r.totalAPagar.amount).toBe('14880.00');
+    expect(r.total?.amount).toBe('14880.47');
+    expect(r.totalAPagar?.amount).toBe('14880.00');
     expect(r.avisos).toEqual([]);
   });
 
@@ -142,8 +142,8 @@ describe('calcularActualizacion (worked by hand)', () => {
     expect(r.recargos?.detalle.at(-1)?.hasta).toBe('2018-03-10');
     expect(r.recargos?.tasaTotal).toBe('5.20');
     expect(r.recargos?.importe?.amount).toBe('2666.30');
-    expect(r.total.amount).toBe('53941.30');
-    expect(r.totalAPagar.amount).toBe('53941.00');
+    expect(r.total?.amount).toBe('53941.30');
+    expect(r.totalAPagar?.amount).toBe('53941.00');
   });
 
   it('case 3: INPC before August 2018 (series re-expressed by INEGI)', () => {
@@ -158,13 +158,13 @@ describe('calcularActualizacion (worked by hand)', () => {
     expect(r.factor).toBe('1.1423');
     expect(r.montoActualizado.amount).toBe('1142.30');
     expect(r.recargos).toBeNull();
-    expect(r.total.amount).toBe('1142.30');
-    expect(r.totalAPagar.amount).toBe('1142.00');
+    expect(r.total?.amount).toBe('1142.30');
+    expect(r.totalAPagar?.amount).toBe('1142.00');
     expect(r.avisos.map((a) => a.code)).toEqual(['inpc-reexpresado']);
   });
 
   it('case 4: paid late within the same month: factor 1, one month of recargos', () => {
-    // Both indices are February 2026 -> factor 1; 1 month x 2.07% of 8,000 = 165.60
+    // Same month: factor 1, no index needed; 1 month x 2.07% of 8,000 = 165.60
     const r = calcularActualizacion({
       monto: '8000',
       fechaVencimiento: '2026-03-17',
@@ -199,12 +199,13 @@ describe('calcularActualizacion (worked by hand)', () => {
       fechaPago: '2027-01-20',
       tablaTasas: T_ALL,
     });
-    expect(r.indiceReciente.mesRequerido).toBe('2026-12');
-    expect(r.indiceReciente.mes).toBe('2026-11');
+    expect(r.indiceReciente?.mesRequerido).toBe('2026-12');
+    expect(r.indiceReciente?.mes).toBe('2026-11');
     expect(r.avisos.map((a) => a.code)).toContain('inpc-no-publicado');
     // Months: 2026-11-18 (2026), 2026-12-18 (2026), 2027-01-18 (2027, no rate)
     expect(r.recargos?.faltantes).toEqual([2027]);
     expect(r.recargos?.importe).toBeNull();
+    expect(r.total).toBeNull();
     expect(r.avisos.map((a) => a.code)).toContain('tasa-faltante');
   });
 
@@ -249,8 +250,8 @@ describe('calcularActualizacion (worked by hand)', () => {
     });
     expect(r.factor).toBe('1.0000');
     expect(r.recargos?.meses).toBe(0);
-    expect(r.total.amount).toBe('1234.56');
-    expect(r.totalAPagar.amount).toBe('1235.00');
+    expect(r.total?.amount).toBe('1234.56');
+    expect(r.totalAPagar?.amount).toBe('1235.00');
   });
 
   it('rejects bad input', () => {
@@ -344,12 +345,12 @@ describe('bundled rate table (src/data/recargos-lif.json)', () => {
       ['mensual', '1.94'],
     ]);
     expect(r.recargos?.importe?.amount).toBe('825.44');
-    expect(r.totalAPagar.amount).toBe('21007.00');
+    expect(r.totalAPagar?.amount).toBe('21007.00');
   });
 
   it('case 1 with the bundled data gives the same as by hand', () => {
     const r = calcularActualizacion({ monto: '10000', fechaVencimiento: '2025-02-17', fechaPago: '2026-12-14' });
     expect(r.recargos?.tasaTotal).toBe('38.94');
-    expect(r.totalAPagar.amount).toBe('14880.00');
+    expect(r.totalAPagar?.amount).toBe('14880.00');
   });
 });
