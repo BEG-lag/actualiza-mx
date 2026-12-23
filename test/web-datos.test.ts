@@ -26,7 +26,7 @@ function serviceWorker(cachesPrevias: string[] = []): { fetch: (url: string) => 
       addEventListener: (n: string, f: Handler) => (h[n] = f),
       location: { origin: 'https://beg-lag.github.io', href: 'https://beg-lag.github.io/actualiza-mx/sw.js' },
       skipWaiting: () => undefined,
-      clients: { claim: () => undefined },
+      clients: { claim: () => undefined, matchAll: () => Promise.resolve([]) },
     },
   });
   return {
@@ -52,7 +52,7 @@ describe('4. service worker', () => {
   });
 
   it('al activarse borra sólo cachés con su prefijo', async () => {
-    const sw = serviceWorker(['actualiza-mx-abc', 'plazos-mx-123', 'finiquito-mx-9', 'actualiza-mx-dev']);
+    const sw = serviceWorker(['actualiza-mx-abc', 'plazos-mx-123', 'finiquito-mx-9', 'actualiza-mx-r2-dev']);
     expect(await sw.activate()).toEqual(['actualiza-mx-abc']);
   });
 });
@@ -95,7 +95,9 @@ describe('5 y 8. captura y liga', () => {
     expect(parseAmount('$ 12 345.67')).toBe('12345.67');
     // Tres decimales no son centavos: "1.234" puede querer decir mil doscientos treinta y cuatro.
     expect(parseAmount('1.234', 2)).toBeNull();
-    expect(parseAmount('37.125', 6)).toBe('37.125');
+    // Tampoco en cantidades: "37.125" puede ser 37 mil (segunda revisión, punto 6).
+    expect(parseAmount('37.125', 6)).toBeNull();
+    expect(parseAmount('37.1250', 6)).toBe('37.1250');
   });
 });
 

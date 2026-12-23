@@ -3,7 +3,7 @@ import type { Locale } from '../../src/index.ts';
 const ES = {
   'meta.title': 'Actualización, recargos, interés legal y multas en UMA · actualiza-mx',
   'meta.description':
-    'Calcula la actualización y los recargos de contribuciones federales (arts. 17-A y 21 del CFF), el interés legal civil y mercantil y el valor en pesos de multas en UMA o salario mínimo. Con el INPC y la UMA del DOF.',
+    'Calcula la actualización y los recargos de contribuciones federales (arts. 17-A y 21 del CFF), el interés legal civil y mercantil y el valor en pesos de multas en UMA o salario mínimo. Con datos oficiales del INEGI y del DOF.',
   'nav.skip': 'Saltar al resultado',
   'nav.source': 'Código',
   'lang.switch': 'English',
@@ -12,7 +12,7 @@ const ES = {
   'hero.title.a': 'Cuánto vale hoy,',
   'hero.title.b': 'con fundamento.',
   'hero.lead':
-    'Actualización y recargos de contribuciones federales, interés legal civil y mercantil, y multas en UMA o salario mínimo convertidas a pesos de cualquier fecha. Con el INPC, la UMA y el salario mínimo publicados en el DOF. El cálculo ocurre en tu navegador.',
+    'Actualización y recargos de contribuciones federales que vencieron desde febrero de 2003, interés legal civil y mercantil, y multas en UMA o salario mínimo desde 1993 y hasta el último valor publicado. La UMA y el salario mínimo vienen del DOF; el INPC, de los datos abiertos del INEGI hasta julio de 2018 y del DOF desde entonces. El cálculo ocurre en tu navegador.',
   'tabs.label': 'Calculadora',
   'tab.act': 'Actualización y recargos',
   'tab.int': 'Interés legal',
@@ -58,11 +58,16 @@ const ES = {
   'error.amount':
     'Escribe el monto con punto decimal, hasta dos decimales, y coma sólo para los miles: 12,500.50. Algo como "10,5" o "1.234,56" se puede leer de dos formas y no se interpreta.',
   'error.quantity':
-    'Escribe la cantidad con punto decimal y coma sólo para los miles, por ejemplo 1,000 o 37.5. Algo como "10,5" se puede leer de dos formas y no se interpreta.',
+    'Escribe la cantidad con punto decimal y coma sólo para los miles, por ejemplo 1,000 o 37.5. "10,5" y "1.000" se pueden leer de dos formas y no se interpretan; si quieres tres decimales, agrega un cero: 1.2340.',
   'error.date': 'Escribe las dos fechas.',
   'error.manual': 'La tasa manual debe ser un número con punto decimal, por ejemplo 1.47 (no 1,47).',
   'act.total': 'Total a pagar',
   'act.totalExact': 'Con centavos',
+  'act.totalSinRec': 'Total sin recargos',
+  'act.sinRecSub': 'En las opciones se quitaron los recargos del art. 21 del CFF: no es lo que se paga si hay mora.',
+  'readings.less': 'menos que el resultado',
+  'readings.more': 'más que el resultado',
+  'error.badDate': 'Esa fecha no existe. Revísala.',
   'act.factor': 'Factor de actualización',
   'act.months': 'Meses de recargos',
   'act.rate': 'Tasa acumulada',
@@ -120,12 +125,13 @@ const ES = {
   'footer.cff': 'Código Fiscal de la Federación, reforma DOF',
   'footer.ccf': 'Código Civil Federal, reforma DOF',
   'footer.cco': 'Código de Comercio, reforma DOF',
-  'footer.data': 'INPC, UMA y salario mínimo: indicadores-mx (DOF)',
+  'footer.data': 'INPC, UMA y salario mínimo: indicadores-mx (DOF e INEGI)',
   'footer.lif': 'Tasas de recargos: Ley de Ingresos de cada año',
   'footer.author': 'Hecho por',
   'footer.role': 'Abogado corporativo en la Ciudad de México que construye con IA.',
   'footer.license': 'Código abierto bajo licencia MIT.',
-  'footer.privacy': 'Sin cookies, sin analítica, sin servidor.',
+  'footer.privacy':
+    'Sin cookies ni analítica. Lo que capturas queda en la dirección de la página después de #, la parte que el navegador no envía al servidor; quien reciba la liga sí lo ve.',
   'footer.cc': '¿Eres abogado? Con Criterio trae esto y más para tu práctica:',
 } as const;
 
@@ -134,7 +140,7 @@ export type UiKey = keyof typeof ES;
 const EN: Record<UiKey, string> = {
   'meta.title': 'Inflation adjustment, surcharges, legal interest and fines in UMA · actualiza-mx',
   'meta.description':
-    'Computes the inflation adjustment and surcharges on late Mexican federal taxes (CFF arts. 17-A and 21), civil and commercial legal interest, and fines in UMA or minimum wages in pesos of any date. With the INPC and UMA published in the DOF.',
+    'Computes the inflation adjustment and surcharges on late Mexican federal taxes (CFF arts. 17-A and 21), civil and commercial legal interest, and the peso value of fines in UMA or minimum wages. With official data from INEGI and the DOF.',
   'nav.skip': 'Skip to result',
   'nav.source': 'Source',
   'lang.switch': 'Español',
@@ -143,7 +149,7 @@ const EN: Record<UiKey, string> = {
   'hero.title.a': 'What it is worth today,',
   'hero.title.b': 'with legal basis.',
   'hero.lead':
-    'Inflation adjustment and surcharges on late federal taxes, civil and commercial legal interest, and fines in UMA or minimum wages converted to pesos of any date. With the INPC, UMA and minimum wage published in the DOF. Everything runs in your browser.',
+    'Inflation adjustment and surcharges on federal taxes due since February 2003, civil and commercial legal interest, and fines in UMA or minimum wages from 1993 up to the last published value. The UMA and the minimum wage come from the DOF; the INPC, from INEGI open data up to July 2018 and from the DOF since then. Everything runs in your browser.',
   'tabs.label': 'Calculator',
   'tab.act': 'Adjustment and surcharges',
   'tab.int': 'Legal interest',
@@ -189,11 +195,16 @@ const EN: Record<UiKey, string> = {
   'error.amount':
     'Enter the amount with a decimal point, up to two decimals, and commas only for thousands: 12,500.50. Something like "10,5" or "1.234,56" reads two ways and is not guessed.',
   'error.quantity':
-    'Enter the quantity with a decimal point and commas only for thousands, for example 1,000 or 37.5. Something like "10,5" reads two ways and is not guessed.',
+    'Enter the quantity with a decimal point and commas only for thousands, for example 1,000 or 37.5. "10,5" and "1.000" read two ways and are not guessed; for three decimals, add a zero: 1.2340.',
   'error.date': 'Enter both dates.',
   'error.manual': 'The manual rate must be a number with a decimal point, for example 1.47 (not 1,47).',
   'act.total': 'Total to pay',
   'act.totalExact': 'With centavos',
+  'act.totalSinRec': 'Total without surcharges',
+  'act.sinRecSub': 'The surcharges of CFF art. 21 were removed in the options: this is not what is paid when late.',
+  'readings.less': 'less than the result',
+  'readings.more': 'more than the result',
+  'error.badDate': 'That date does not exist. Check it.',
   'act.factor': 'Adjustment factor',
   'act.months': 'Months of surcharges',
   'act.rate': 'Accumulated rate',
@@ -251,12 +262,13 @@ const EN: Record<UiKey, string> = {
   'footer.cff': 'Federal Tax Code, amended DOF',
   'footer.ccf': 'Federal Civil Code, amended DOF',
   'footer.cco': 'Commercial Code, amended DOF',
-  'footer.data': 'INPC, UMA and minimum wage: indicadores-mx (DOF)',
+  'footer.data': 'INPC, UMA and minimum wage: indicadores-mx (DOF and INEGI)',
   'footer.lif': 'Surcharge rates: each year’s Ley de Ingresos',
   'footer.author': 'Made by',
   'footer.role': 'Corporate lawyer in Mexico City who builds with AI.',
   'footer.license': 'Open source under the MIT license.',
-  'footer.privacy': 'No cookies, no analytics, no server.',
+  'footer.privacy':
+    'No cookies, no analytics. What you enter stays in the page address after #, the part the browser does not send to the server; whoever receives the link can see it.',
   'footer.cc': 'Are you a lawyer? Con Criterio brings this and more to your practice:',
 };
 

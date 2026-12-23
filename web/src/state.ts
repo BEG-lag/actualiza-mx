@@ -70,12 +70,21 @@ function pick<T extends string>(value: string | null, allowed: readonly T[], fal
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
 }
 
-/** Amounts go in the link as plain decimals; one that cannot be read goes empty. */
-function plain(raw: string): string {
-  return parseAmount(raw) ?? '';
+/** Digits and separators: what a person may have typed as a number, readable or not. */
+const NUMBER_LIKE = /^[\d.,$\s]{1,24}$/;
+
+/**
+ * Amounts go in the link as plain decimals. One that reads two ways goes as
+ * typed, so reloading the page keeps it, with its error.
+ */
+function plain(raw: string, parse: (s: string) => string | null = parseAmount): string {
+  return parse(raw) ?? (NUMBER_LIKE.test(raw) ? raw : '');
 }
 
-/** Only the fields of the active tab go in the link. */
+/**
+ * State of the active tab for the link, without a leading mark. It goes
+ * behind "#" (see `pageUrl`), the part of the address browsers do not send.
+ */
 export function encodeState(s: FormState, locale: Locale): string {
   const p = new URLSearchParams();
   p.set('c', s.tab);
@@ -85,7 +94,7 @@ export function encodeState(s: FormState, locale: Locale): string {
     p.set('pago', s.pago);
     if (!s.rec) p.set('rec', '0');
     if (!s.tope) p.set('tope', '0');
-    if (s.manual !== '') p.set('manual', plain(s.manual));
+    if (s.manual !== '') p.set('manual', plain(s.manual, parseRate));
   } else if (s.tab === 'int') {
     p.set('capital', plain(s.capital));
     p.set('tipo', s.tipo);
@@ -99,10 +108,21 @@ export function encodeState(s: FormState, locale: Locale): string {
     if (s.zona !== 'general') p.set('zona', s.zona);
   }
   if (locale === 'en') p.set('lang', 'en');
-  return `?${p.toString()}`;
+  return p.toString();
 }
 
-/** Reads a shared link. Returns null when the URL carries no calculator. */
+/** The part of the address that holds the state: after "#", or after "?" in links made before 2026-12-23. */
+export function linkState(hash: string, search: string): string {
+  const h = hash.replace(/^#/, '');
+  return h.includes('=') ? h : search.replace(/^\?/, '');
+}
+
+/** Address of the page with the state behind "#" and no query string. */
+export function pageUrl(pathname: string, state: string): string {
+  return `${pathname}#${state}`;
+}
+
+/** Reads a shared link (see `linkState`). Returns null when the URL carries no calculator. */
 export function decodeState(search: string, today: string): FormState | null {
   const p = new URLSearchParams(search);
   const tab = p.get('c');
@@ -112,8 +132,12 @@ export function decodeState(search: string, today: string): FormState | null {
   for (const key of TEXT_KEYS) {
     const v = p.get(key);
     if (v === null) continue;
-    const clean = DATE_KEYS.has(key) ? (DATE_RE.test(v) ? v : null) : parseAmount(v);
-    if (clean !== null) text[key] = clean;
+    const clean = DATE_KEYS.has(key)
+      ? DATE_RE.test(v)
+        ? v
+        : ''
+      : plain(v, key === 'manual' ? parseRate : parseAmount);
+    if (clean !== '') text[key] = clean;
   }
   return {
     ...base,
@@ -138,12 +162,19 @@ const AMOUNT_RE = /^\$?\s*(\d+|\d{1,3}(?:,\d{3})+|\d{1,3}(?:\s\d{3})+)(?:\.(\d+)
  * Accepts "12,345.67", "12345.67" and "$ 12 345": returns a plain decimal or
  * null. The decimal mark is the point; commas and spaces only separate
  * thousands, in groups of three. Anything that reads two ways ("10,5",
- * "1.234,56") is null, so the caller can ask instead of guessing.
+ * "1.234,56", "1.000") is null, so the caller can ask instead of guessing.
  */
 export function parseAmount(raw: string, maxDecimals = 6): string | null {
+  if (/^\$?\s*[1-9]\d{0,2}\.\d{3}$/.test(raw.trim())) return null;
   const m = AMOUNT_RE.exec(raw.trim());
   const whole = m?.[1]?.replace(/[,\s]/g, '');
   const decimals = m?.[2] ?? '';
   if (whole === undefined || whole.length > 15 || decimals.length > maxDecimals) return null;
   return decimals === '' ? whole : `${whole}.${decimals}`;
+}
+
+/** A percent rate: a plain decimal with a point. No thousands, so "1.125" reads one way. */
+export function parseRate(raw: string): string | null {
+  const s = raw.trim();
+  return /^\d{1,3}(\.\d{1,6})?$/.test(s) ? s : null;
 }

@@ -29,7 +29,7 @@ function precacheManifest(): Plugin {
       writeFileSync(
         sw,
         source
-          .replace("const VERSION = 'actualiza-mx-dev';", `const VERSION = 'actualiza-mx-${version}';`)
+          .replace("const VERSION = 'actualiza-mx-r2-dev';", `const VERSION = 'actualiza-mx-r2-${version}';`)
           .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(files)};`),
       );
     },

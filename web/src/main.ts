@@ -17,6 +17,7 @@ import {
   convertirMulta,
   DATASET,
   datasetFromApi,
+  DateInputError,
   fechaDeLaCopia,
   lastInpcMonth,
   SERIES_IDS,
@@ -29,7 +30,19 @@ import {
 import { textoDatos } from './datos.ts';
 import { isUiKey, t, type UiKey } from './i18n.ts';
 import { renderActualizacion, renderEmpty, renderInteres, renderMulta } from './render.ts';
-import { decodeLocale, decodeState, empty, encodeState, example, parseAmount, type FormState, type Tab } from './state.ts';
+import {
+  decodeLocale,
+  decodeState,
+  empty,
+  encodeState,
+  example,
+  linkState,
+  pageUrl,
+  parseAmount,
+  parseRate,
+  type FormState,
+  type Tab,
+} from './state.ts';
 
 function $<T extends HTMLElement>(sel: string, type: new () => T): T {
   const el = document.querySelector(sel);
@@ -45,8 +58,9 @@ const dataStatus = $('#data-status', HTMLParagraphElement);
 const live = $('#live', HTMLParagraphElement);
 
 const today = todayInMexicoCity();
-let locale: Locale = decodeLocale(location.search);
-const fromUrl = decodeState(location.search, today);
+const link = linkState(location.hash, location.search);
+let locale: Locale = decodeLocale(link);
+const fromUrl = decodeState(link, today);
 let state: FormState = fromUrl ?? example(today);
 let showingExample = fromUrl === null;
 let data: Dataset = DATASET;
@@ -185,7 +199,8 @@ function fail(message: string): void {
 function update(): void {
   exampleNote.hidden = !showingExample;
   errorBox.hidden = true;
-  if (!showingExample) history.replaceState(null, '', encodeState(state, locale));
+  // The data goes behind "#", which the browser does not send. Links with "?" are rewritten here.
+  if (!showingExample) history.replaceState(null, '', pageUrl(location.pathname, encodeState(state, locale)));
   try {
     if (state.tab === 'act') {
       const monto = parseAmount(state.monto, 2);
@@ -197,7 +212,7 @@ function update(): void {
         fail(t(locale, 'error.date'));
         return;
       }
-      const manual = state.manual === '' ? null : parseAmount(state.manual);
+      const manual = state.manual === '' ? null : parseRate(state.manual);
       if (state.manual !== '' && manual === null) {
         fail(t(locale, 'error.manual'));
         return;
@@ -212,7 +227,7 @@ function update(): void {
         ...(manual === null ? {} : { tasaFaltantes: manual }),
       });
       resultBody.replaceChildren(renderActualizacion(r, locale));
-      announce(r.totalAPagar ? `${t(locale, 'act.total')}: ${r.totalAPagar.formatted}` : t(locale, 'act.noTotal'));
+      announce(r.totalAPagar ? `${t(locale, r.recargos === null ? 'act.totalSinRec' : 'act.total')}: ${r.totalAPagar.formatted}` : t(locale, 'act.noTotal'));
     } else if (state.tab === 'int') {
       const capital = parseAmount(state.capital, 2);
       if (capital === null) {
@@ -252,7 +267,7 @@ function update(): void {
       return;
     }
     if (e instanceof RangeError) {
-      fail(e.message);
+      fail(e instanceof DateInputError ? t(locale, 'error.badDate') : e.message);
       return;
     }
     throw e;
@@ -334,7 +349,7 @@ resultBody.addEventListener('click', (e) => {
   if (!target) return;
   if (target.dataset['action'] === 'print') window.print();
   if (target.dataset['action'] === 'copy') {
-    const url = `${location.origin}${location.pathname}${encodeState(state, locale)}`;
+    const url = `${location.origin}${pageUrl(location.pathname, encodeState(state, locale))}`;
     const done = (): void => {
       target.textContent = t(locale, 'actions.copied');
       setTimeout(() => (target.textContent = t(locale, 'actions.copy')), 2000);
@@ -353,6 +368,22 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   for (const d of openedForPrint) d.open = false;
   openedForPrint = [];
+});
+
+// A link pasted into the open page only changes what follows "#", so the browser does not reload it.
+window.addEventListener('hashchange', () => {
+  const s = decodeState(linkState(location.hash, ''), today);
+  if (s === null) {
+    // Another anchor of the page ("Skip to the result"): put the data back in the address.
+    update();
+    return;
+  }
+  state = s;
+  showingExample = false;
+  locale = decodeLocale(linkState(location.hash, ''));
+  writeForm(state);
+  applyI18n();
+  update();
 });
 
 // ------------------------------------------------------------------ boot

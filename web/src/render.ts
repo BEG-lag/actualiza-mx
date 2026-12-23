@@ -1,4 +1,14 @@
-import type { ActualizacionResult, IndiceUsado, InteresResult, Lectura, Locale, MultaResult, Notice } from '../../src/index.ts';
+import {
+  formatCentavos,
+  type ActualizacionResult,
+  type IndiceUsado,
+  type InteresResult,
+  type Lectura,
+  type Locale,
+  type Money,
+  type MultaResult,
+  type Notice,
+} from '../../src/index.ts';
 import { t } from './i18n.ts';
 import type { Tab } from './state.ts';
 import { supuestos } from './supuestos.ts';
@@ -92,8 +102,16 @@ function notices(list: readonly Notice[], locale: Locale): HTMLElement | null {
   );
 }
 
+/** ", $1,949.00 less than the result", or nothing if both round to the same peso. */
+function difference(a: Money, result: Money | null, locale: Locale): string {
+  const d = BigInt(a.centavos) - BigInt(result?.centavos ?? a.centavos);
+  if (d === 0n) return '';
+  return `, ${formatCentavos(d < 0n ? -d : d)} ${t(locale, d < 0n ? 'readings.less' : 'readings.more')}`;
+}
+
 /** Other readings of the law and the total each one gives. */
-function readings(list: readonly Lectura[], locale: Locale): HTMLElement | null {
+function readings(r: ActualizacionResult, totalLabel: string, locale: Locale): HTMLElement | null {
+  const list: readonly Lectura[] = r.lecturas;
   if (list.length === 0) return null;
   const months = locale === 'en' ? 'months' : 'meses';
   return h(
@@ -108,7 +126,8 @@ function readings(list: readonly Lectura[], locale: Locale): HTMLElement | null 
           'li',
           {},
           `${locale === 'en' ? l.en : l.es} `,
-          h('strong', {}, `${t(locale, 'act.total')}: ${l.totalAPagar.formatted}`),
+          h('strong', {}, `${totalLabel}: ${l.totalAPagar.formatted}`),
+          difference(l.totalAPagar, r.totalAPagar, locale),
           ` (${[`factor ${l.factor}`, l.meses === null ? null : `${l.meses} ${months}, ${l.tasaTotal ?? ''}%`].filter((x) => x !== null).join('; ')}).`,
         ),
       ),
@@ -117,12 +136,12 @@ function readings(list: readonly Lectura[], locale: Locale): HTMLElement | null 
   );
 }
 
-function assumptions(tab: Tab, locale: Locale): HTMLElement {
+function assumptions(tab: Tab, locale: Locale, baseDias?: 365 | 360): HTMLElement {
   return h(
     'details',
     { class: 'tax' },
     h('summary', {}, t(locale, 'assumptions.title')),
-    h('div', { class: 'notices' }, h('ul', {}, ...supuestos(locale, tab).map((s) => h('li', {}, s)))),
+    h('div', { class: 'notices' }, h('ul', {}, ...supuestos(locale, tab, baseDias).map((s) => h('li', {}, s)))),
   );
 }
 
@@ -133,9 +152,9 @@ function indexFact(i: IndiceUsado | null, locale: Locale): Child {
   return link(i.urlPublicacion ?? i.fuente.url, `${i.mes}: ${i.valor} (${published})`);
 }
 
-function tail(tab: Tab, locale: Locale): HTMLElement[] {
+function tail(tab: Tab, locale: Locale, baseDias?: 365 | 360): HTMLElement[] {
   return [
-    assumptions(tab, locale),
+    assumptions(tab, locale, baseDias),
     h(
       'div',
       { class: 'actions' },
@@ -158,6 +177,7 @@ function fragment(parts: readonly Child[]): DocumentFragment {
 
 export function renderActualizacion(r: ActualizacionResult, locale: Locale): DocumentFragment {
   const rec = r.recargos;
+  const totalLabel = t(locale, rec === null ? 'act.totalSinRec' : 'act.total');
   const recAmount = rec === null ? null : (rec.importe?.formatted ?? `[${t(locale, 'act.recNA')}]`);
   const old = r.indiceAntiguo;
   const recent = r.indiceReciente;
@@ -265,7 +285,11 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
 
   return fragment([
     r.total && r.totalAPagar
-      ? totalCard(t(locale, 'act.total'), r.totalAPagar.formatted, `${t(locale, 'act.totalExact')}: ${r.total.formatted}`)
+      ? totalCard(
+          totalLabel,
+          r.totalAPagar.formatted,
+          `${t(locale, 'act.totalExact')}: ${r.total.formatted}${rec === null ? `. ${t(locale, 'act.sinRecSub')}` : ''}`,
+        )
       : totalCard(
           t(locale, 'act.total'),
           t(locale, 'act.noTotal'),
@@ -282,7 +306,7 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
     breakdown(rows, locale),
     detail,
     notices(r.avisos, locale),
-    readings(r.lecturas, locale),
+    readings(r, totalLabel, locale),
     ...tail('act', locale),
   ]);
 }
@@ -310,7 +334,7 @@ export function renderInteres(r: InteresResult, locale: Locale): DocumentFragmen
       locale,
     ),
     notices(r.avisos, locale),
-    ...tail('int', locale),
+    ...tail('int', locale, r.baseDias),
   ]);
 }
 
