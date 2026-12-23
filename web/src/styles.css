@@ -23,6 +23,11 @@
   box-sizing: border-box;
 }
 
+/* A class with its own display would otherwise show what the page hides. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -1185,4 +1190,19 @@ details.more[open] > summary {
 .tax-table td,
 .tax-table th {
   white-space: nowrap;
+}
+
+.warning-count {
+  display: block;
+  margin: 0 0 0.8rem;
+  padding: 0.25rem 0;
+  font: 500 13px var(--mono);
+  text-align: left;
+  color: var(--amber);
+}
+
+@media print {
+  .warning-count {
+    color: #000 !important;
+  }
 }

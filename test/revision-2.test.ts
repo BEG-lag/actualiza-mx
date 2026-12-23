@@ -370,3 +370,19 @@ describe('C. los datos van después de #', () => {
     expect(t('en', 'footer.privacy')).toMatch(/after #/);
   });
 });
+
+describe('hallazgos en el navegador', () => {
+  it('lo que la página oculta no se ve, aunque su clase fije otro display', () => {
+    const css = readFileSync(new URL('../web/src/styles.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/^\[hidden\] \{\s*display: none !important;/m);
+  });
+  it('el total dice cuántas advertencias hay abajo', () => {
+    const sinTope = act('100000', '2015-01-19', '2026-12-15', { topeMesesRecargos: null });
+    const n = sinTope.avisos.filter((a) => a.level === 'warning').length;
+    expect(n).toBeGreaterThan(0);
+    expect(pantalla(sinTope, 'es')).toMatch(/advertencias? abajo: revísalas?/);
+    expect(pantalla(sinTope, 'en')).toMatch(/warnings? below/);
+    const limpio = act('10000', '2025-02-17', '2026-12-14');
+    if (limpio.avisos.every((a) => a.level !== 'warning')) expect(pantalla(limpio, 'es')).not.toContain('abajo: revísa');
+  });
+});

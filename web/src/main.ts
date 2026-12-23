@@ -348,6 +348,12 @@ resultBody.addEventListener('click', (e) => {
   const target = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
   if (!target) return;
   if (target.dataset['action'] === 'print') window.print();
+  if (target.dataset['action'] === 'notices') {
+    // A button and not a "#" link: the address holds the calculation.
+    const title = $('#notices-title', HTMLHeadingElement);
+    title.focus({ preventScroll: true });
+    title.scrollIntoView();
+  }
   if (target.dataset['action'] === 'copy') {
     const url = `${location.origin}${pageUrl(location.pathname, encodeState(state, locale))}`;
     const done = (): void => {

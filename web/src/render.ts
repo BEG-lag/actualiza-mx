@@ -78,12 +78,21 @@ function breakdown(rows: readonly Row[], locale: Locale): HTMLElement {
   );
 }
 
-function totalCard(eyebrow: string, total: string, sub?: string): HTMLElement {
+/** Short line under the total that says how many warnings follow and leads to them. */
+function warningCount(list: readonly Notice[], locale: Locale): HTMLElement | null {
+  const n = list.filter((x) => x.level === 'warning').length;
+  if (n === 0) return null;
+  const text = n === 1 ? t(locale, 'notices.count.one') : t(locale, 'notices.count.many').replace('{n}', String(n));
+  return h('button', { type: 'button', class: 'link warning-count', 'data-action': 'notices' }, text);
+}
+
+function totalCard(eyebrow: string, total: string, warnings: HTMLElement | null, sub?: string): HTMLElement {
   return h(
     'div',
     { class: 'total-card' },
     h('p', { class: 'eyebrow' }, eyebrow),
     h('p', { class: 'total', id: 'total' }, total),
+    warnings,
     sub !== undefined && h('p', { class: 'total-sub muted' }, sub),
   );
 }
@@ -97,7 +106,7 @@ function notices(list: readonly Notice[], locale: Locale): HTMLElement | null {
   return h(
     'section',
     { class: 'notices', 'aria-labelledby': 'notices-title' },
-    h('h3', { id: 'notices-title' }, t(locale, 'notices.title')),
+    h('h3', { id: 'notices-title', tabindex: '-1' }, t(locale, 'notices.title')),
     h('ul', {}, ...list.map((n) => h('li', { class: n.level }, locale === 'en' ? n.en : n.es))),
   );
 }
@@ -288,11 +297,13 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
       ? totalCard(
           totalLabel,
           r.totalAPagar.formatted,
+          warningCount(r.avisos, locale),
           `${t(locale, 'act.totalExact')}: ${r.total.formatted}${rec === null ? `. ${t(locale, 'act.sinRecSub')}` : ''}`,
         )
       : totalCard(
           t(locale, 'act.total'),
           t(locale, 'act.noTotal'),
+          warningCount(r.avisos, locale),
           `${t(locale, 'act.noTotalSub')} ${(rec?.faltantes ?? []).join(', ')}. ${t(locale, 'act.rowActualizado')}: ${r.montoActualizado.formatted}.`,
         ),
     facts(
@@ -314,7 +325,7 @@ export function renderActualizacion(r: ActualizacionResult, locale: Locale): Doc
 export function renderInteres(r: InteresResult, locale: Locale): DocumentFragment {
   const basis = locale === 'en' ? r.fundamentoEn : r.fundamento;
   return fragment([
-    totalCard(t(locale, 'int.total'), r.interes.formatted, `${t(locale, 'int.rowTotal')}: ${r.total.formatted}`),
+    totalCard(t(locale, 'int.total'), r.interes.formatted, warningCount(r.avisos, locale), `${t(locale, 'int.rowTotal')}: ${r.total.formatted}`),
     facts([
       [t(locale, 'int.days'), `${r.dias} (${r.desde} → ${r.hasta})`],
       [t(locale, 'int.rate'), `${r.tasaAnual}%`],
@@ -346,7 +357,7 @@ export function renderMulta(r: MultaResult, locale: Locale): DocumentFragment {
       ? [locale === 'en' ? 'CPEUM, art. 26, section B' : 'CPEUM, art. 26, apartado B', 'Ley para Determinar el Valor de la UMA']
       : [locale === 'en' ? 'CONASAMI resolution of that period' : 'Resolución de la CONASAMI del periodo'];
   return fragment([
-    totalCard(t(locale, 'mul.total'), r.pesos.formatted, `${r.cantidad} ${unit} × ${r.valorDiario.formatted}`),
+    totalCard(t(locale, 'mul.total'), r.pesos.formatted, warningCount(r.avisos, locale), `${r.cantidad} ${unit} × ${r.valorDiario.formatted}`),
     facts([
       [t(locale, 'mul.value'), r.valorDiario.formatted],
       [t(locale, 'mul.valid'), valid],
