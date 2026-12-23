@@ -7,7 +7,12 @@ Tabla legible de [`src/data/recargos-lif.json`](../src/data/recargos-lif.json). 
 - **Tasa de mora = tasa de la LIF más 50%.** Rige desde el 1998-01-01 (reforma DOF 1997-12-29, [facsímil](https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref26_29dic97.pdf)): "La tasa de recargos para cada uno de los meses de mora será la que resulte de incrementar en 50% a la que mediante Ley fije anualmente el Congreso de la Unión."
 - **Redondeo a la centésima.** Desde el 2012-01-01 (reforma DOF 2011-12-12, [nota](https://www.dof.gob.mx/nota_detalle.php?codigo=5226398&fecha=12/12/2011)): "la tasa se considerará hasta la centésima y, en su caso, se ajustará a la centésima inmediata superior cuando el dígito de la milésima sea igual o mayor a 5".
 - **2006 a 2008:** 0.75 × 1.5 = 1.125 y antes de 2012 el CFF no decía cómo redondear, pero la Resolución Miscelánea Fiscal fijó 1.13% para la mora: [regla 11.13, fr. II, de 2006](https://www.dof.gob.mx/nota_detalle.php?codigo=2155150&fecha=28/04/2006), [regla 11.12, fr. II, de 2007](https://www.dof.gob.mx/nota_detalle.php?codigo=4985923&fecha=25/04/2007) y [regla I.12.9, fr. II, de 2008](https://www.dof.gob.mx/nota_detalle.php?codigo=5035582&fecha=27/05/2008).
-- **[SUPUESTO] 2009 a 2011:** se usa el mismo 1.13%. Las misceláneas de esos años se revisaron y no traen la tasa.
+- **[SUPUESTO] 2009 a 2011:** se usa el mismo 1.13%. Las misceláneas de esos años se revisaron y no traen la tasa. Si el periodo toca esos años, la calculadora muestra también el total con 1.125%.
+
+## Días inhábiles del art. 12 del CFF
+
+- **Hasta el 2006-06-28:** 5 de febrero, 21 de marzo y 20 de noviembre.
+- **Desde el 2006-06-29:** primer lunes de febrero, tercer lunes de marzo y tercer lunes de noviembre. Decreto DOF 2006-06-28 ([facsímil](https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref35_28jun06.pdf)), en vigor al día siguiente de su publicación (transitorio único).
 
 ## Por año (tasa de prórroga de la LIF)
 
