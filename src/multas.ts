@@ -11,7 +11,7 @@
  *
  * pesos = quantity x daily value in force on the date.
  */
-import { DATASET, valueOn, type Dataset, type Observation, type SeriesId } from './data/indicadores.ts';
+import { DATASET, valueOn, vigenteHasta, type Dataset, type Observation, type SeriesId } from './data/indicadores.ts';
 import { parseDate } from './dates.ts';
 import { DESINDEXACION } from './legal.ts';
 import { money, type Money } from './money.ts';
@@ -25,7 +25,11 @@ export const INICIO_UMA = DESINDEXACION.inForce;
 /** First day of the minimum wage data (first resolution in nuevos pesos). */
 export const INICIO_SALARIO_MINIMO = '1993-01-01';
 const UNIFICACION_AB = '2015-10-01';
-const FUSION_C_EN_B = '2012-11-27';
+/**
+ * CONASAMI resolution published in the DOF on 2012-11-26: the municipalities
+ * of the old area B moved to area A and the old area C was renamed area B.
+ */
+const REORDEN_AREAS = '2012-11-27';
 const INICIO_ZLFN = '2019-01-01';
 
 export interface MultaInput {
@@ -48,7 +52,7 @@ export interface MultaResult {
   readonly fecha: string;
   readonly valorDiario: Money;
   readonly vigenteDesde: string;
-  readonly vigenteHasta: string | null;
+  readonly vigenteHasta: string;
   readonly fuente: Observation;
   readonly pesos: Money;
   readonly avisos: readonly Notice[];
@@ -95,13 +99,13 @@ function zoneSeries(zona: ZonaSalario, fecha: string, avisos: Notice[]): SeriesI
         );
         return 'salario-minimo-general';
       }
-      if (zona === 'c' && fecha >= FUSION_C_EN_B) {
+      if (zona === 'c' && fecha >= REORDEN_AREAS) {
         avisos.push(
           notice(
             'area-c-en-b',
             'info',
-            'El 27 de noviembre de 2012 el área C se integró al área B; se usa el salario del área B.',
-            'On November 27, 2012 area C was merged into area B; the area B wage is used.',
+            'Desde el 27 de noviembre de 2012 la antigua área C pasó a llamarse área B (resolución de la CONASAMI, DOF 26-11-2012); se usa el salario de esa área B.',
+            'Since November 27, 2012 the old area C is called area B (CONASAMI resolution, DOF 2012-11-26); the wage of that area B is used.',
           ),
         );
         return 'salario-minimo-area-b';
@@ -146,6 +150,14 @@ export function convertirMulta(input: MultaInput): MultaResult {
   }
 
   const obs = valueOn(datos[serie], input.fecha);
+  const ultimo = datos[serie].observations.at(-1);
+  if (!obs && ultimo && ultimo.date < input.fecha) {
+    const fin = vigenteHasta(datos[serie], ultimo);
+    throw new CalculationInputError(
+      `[BRECHA DE DATO] No hay valor de ${serie} vigente el ${input.fecha}: el último en los datos ($${q(ultimo.value).toFixed(2)}) rige hasta el ${fin}. Falta el que publique el DOF para esa fecha.`,
+      `[DATA GAP] There is no ${serie} value in force on ${input.fecha}: the last one in the data ($${q(ultimo.value).toFixed(2)}) is in force until ${fin}. The one the DOF publishes for that date is missing.`,
+    );
+  }
   if (!obs) {
     throw new CalculationInputError(
       `[BRECHA DE DATO] No hay valor de ${serie} vigente el ${input.fecha} en los datos.`,
@@ -153,6 +165,18 @@ export function convertirMulta(input: MultaInput): MultaResult {
     );
   }
   const valor = q(obs.value);
+  if (unidad === 'salario-minimo' && input.zona === 'b' && input.fecha >= REORDEN_AREAS && input.fecha < UNIFICACION_AB) {
+    const a = valueOn(datos['salario-minimo-area-a'], input.fecha);
+    const conA = a ? money(cantidad.mul(q(a.value))).formatted : null;
+    avisos.push(
+      notice(
+        'area-b-paso-a-a',
+        'warning',
+        `Desde el 27 de noviembre de 2012 "área B" es la antigua área C. Los municipios de la antigua área B (Guadalajara y Monterrey, entre otros) pasaron al área A (resolución de la CONASAMI, DOF 26-11-2012). Si el tuyo es uno de ellos, elige el área A${conA === null ? '' : `: serían ${conA}`}.`,
+        `Since November 27, 2012 "area B" is the old area C. The municipalities of the old area B (Guadalajara and Monterrey, among others) moved to area A (CONASAMI resolution, DOF 2012-11-26). If yours is one of them, choose area A${conA === null ? '' : `: it would be ${conA}`}.`,
+      ),
+    );
+  }
   return {
     cantidad: cantidad.toDecimalString(6),
     unidad,
@@ -160,7 +184,7 @@ export function convertirMulta(input: MultaInput): MultaResult {
     fecha: input.fecha,
     valorDiario: money(valor),
     vigenteDesde: obs.date,
-    vigenteHasta: obs.validTo ?? null,
+    vigenteHasta: vigenteHasta(datos[serie], obs),
     fuente: obs,
     pesos: money(cantidad.mul(valor)),
     avisos,

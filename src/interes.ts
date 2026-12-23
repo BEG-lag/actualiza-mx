@@ -9,7 +9,7 @@
  * interest = capital x annual rate x days / base, where days counts from the
  * day after `desde` through `hasta` inclusive (that is, hasta minus desde).
  */
-import { daysBetween, parseDate } from './dates.ts';
+import { daysBetween, isLeapYear, parseDate } from './dates.ts';
 import { money, type Money } from './money.ts';
 import { CalculationInputError, notice, type Notice } from './notices.ts';
 import { q, Rational, type Decimalish } from './rational.ts';
@@ -49,6 +49,16 @@ export interface InteresResult {
   readonly avisos: readonly Notice[];
 }
 
+/** February 29 days after `desde`, through `hasta`. */
+function contarBisiestos(desde: string, hasta: string): number {
+  let n = 0;
+  for (let y = parseDate(desde).year; y <= parseDate(hasta).year; y += 1) {
+    const d = `${String(y).padStart(4, '0')}-02-29`;
+    if (isLeapYear(y) && d > desde && d <= hasta) n += 1;
+  }
+  return n;
+}
+
 export function calcularInteresLegal(input: InteresInput): InteresResult {
   parseDate(input.desde);
   parseDate(input.hasta);
@@ -84,6 +94,18 @@ export function calcularInteresLegal(input: InteresInput): InteresResult {
         'info',
         'El 9% anual es el interés legal; si las partes pactaron otro, rige el convencional (art. 2395 del Código Civil Federal). Los códigos civiles de cada estado pueden fijar otra tasa.',
         'The 9% a year is the legal rate; an agreed rate governs if there is one (Federal Civil Code, art. 2395). State civil codes may set a different rate.',
+      ),
+    );
+  }
+  const bisiestos = baseDias === 365 && dias >= 365 ? contarBisiestos(input.desde, input.hasta) : 0;
+  if (bisiestos > 0) {
+    const sin = money(interes.mul(Rational.of(dias - bisiestos)).div(Rational.of(dias)));
+    avisos.push(
+      notice(
+        'anio-bisiesto',
+        'warning',
+        `[SUPUESTO] El periodo incluye ${bisiestos === 1 ? 'un 29 de febrero' : `${bisiestos} días 29 de febrero`} y se cuentan todos los días sobre base 365, así que un año bisiesto causa un poco más del ${legal.anual}%. La ley fija la tasa por año y no dice cómo contar ese día; sin contarlo, el interés sería ${sin.formatted}.`,
+        `[ASSUMPTION] The period includes ${bisiestos === 1 ? 'one February 29' : `${bisiestos} February 29 days`} and every day counts on a 365-day base, so a leap year accrues slightly more than ${legal.anual}%. The law sets the rate by year and does not say how to count that day; leaving it out, the interest would be ${sin.formatted}.`,
       ),
     );
   }
