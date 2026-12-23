@@ -53,7 +53,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75% mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/LIF_2006_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. Primer año en que la LIF fija una tasa única de prórroga sin cálculo mensual de la SHCP. Fr. II (parcialidades) dice que aplica cuando el CFF permita que la tasa de prórroga incluya actualización. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). 0.75 x 1.5 = 1.125 y la regla de redondeo del CFF es de 2012, pero la regla 11.13, fr. II, de la RMF 2006 (DOF 28-04-2006, https://www.dof.gob.mx/nota_detalle.php?codigo=2155150&fecha=28/04/2006), fija 1.13% en los casos de mora. Primer año en que la LIF fija una tasa única de prórroga sin cálculo mensual de la SHCP. Fr. II (parcialidades) dice que aplica cuando el CFF permita que la tasa de prórroga incluya actualización."
   },
   {
    "anio": 2007,
@@ -64,7 +64,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2007/LIF_2007_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). 0.75 x 1.5 = 1.125 y la regla de redondeo del CFF es de 2012, pero la regla 11.12, fr. II, de la RMF 2007 (DOF 25-04-2007, https://www.dof.gob.mx/nota_detalle.php?codigo=4985923&fecha=25/04/2007), fija 1.13% en los casos de mora."
   },
   {
    "anio": 2008,
@@ -75,7 +75,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2008/LIF_2008_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). 0.75 x 1.5 = 1.125 y la regla de redondeo del CFF es de 2012, pero la regla I.12.9, fr. II, de la RMF 2008 (DOF 27-05-2008, https://www.dof.gob.mx/nota_detalle.php?codigo=5035582&fecha=27/05/2008), fija 1.13% en los casos de mora."
   },
   {
    "anio": 2009,
@@ -86,7 +86,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2009/LIF_2009_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, el mismo de las RMF 2006 a 2008; las RMF 2009, 2010 y 2011 se revisaron y no fijan la tasa."
   },
   {
    "anio": 2010,
@@ -97,7 +97,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2010/LIF_2010_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, el mismo de las RMF 2006 a 2008; las RMF 2009, 2010 y 2011 se revisaron y no fijan la tasa."
   },
   {
    "anio": 2011,
@@ -108,7 +108,7 @@
    "verificado": true,
    "cita": "En los casos de prórroga para el pago de créditos fiscales se causarán recargos: I. Al 0.75 por ciento mensual sobre los saldos insolutos",
    "urlDiputados": "https://www.diputados.gob.mx/LeyesBiblio/abro/lif_2011/LIF_2011_abro.pdf",
-   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). Ojo: 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al art. 21 CFF hasta 2012 (DOF 12-12-2011). La práctica (SAT y tablas) aplicó 1.13% [SUPUESTO: no localicé la disposición administrativa que fija 1.13% para 2006-2011]. [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, como las tablas de la práctica; no se encontró la disposición que lo fije para estos años."
+   "nota": "Texto verificado en la nota del DOF y en el PDF de diputados.gob.mx. La LIF no enuncia la tasa de mora; 0.75 x 1.5 = 1.13 (art. 21 CFF). [SUPUESTO] 0.75 x 1.5 = 1.125; la regla de redondeo a la centésima entró al CFF el 2012-01-01 (DOF 12-12-2011). Se usa 1.13, el mismo de las RMF 2006 a 2008; las RMF 2009, 2010 y 2011 se revisaron y no fijan la tasa."
   },
   {
    "anio": 2012,

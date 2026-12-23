@@ -6,7 +6,8 @@ Tabla legible de [`src/data/recargos-lif.json`](../src/data/recargos-lif.json). 
 
 - **Tasa de mora = tasa de la LIF más 50%.** Rige desde el 1998-01-01 (reforma DOF 1997-12-29, [facsímil](https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref26_29dic97.pdf)): "La tasa de recargos para cada uno de los meses de mora será la que resulte de incrementar en 50% a la que mediante Ley fije anualmente el Congreso de la Unión."
 - **Redondeo a la centésima.** Desde el 2012-01-01 (reforma DOF 2011-12-12, [nota](https://www.dof.gob.mx/nota_detalle.php?codigo=5226398&fecha=12/12/2011)): "la tasa se considerará hasta la centésima y, en su caso, se ajustará a la centésima inmediata superior cuando el dígito de la milésima sea igual o mayor a 5".
-- **[SUPUESTO] 2006 a 2011:** 0.75 × 1.5 = 1.125. Antes de 2012 el CFF no decía cómo redondear; se usa 1.13, como las tablas de la práctica, sin haber encontrado la disposición que lo fije.
+- **2006 a 2008:** 0.75 × 1.5 = 1.125 y antes de 2012 el CFF no decía cómo redondear, pero la Resolución Miscelánea Fiscal fijó 1.13% para la mora: [regla 11.13, fr. II, de 2006](https://www.dof.gob.mx/nota_detalle.php?codigo=2155150&fecha=28/04/2006), [regla 11.12, fr. II, de 2007](https://www.dof.gob.mx/nota_detalle.php?codigo=4985923&fecha=25/04/2007) y [regla I.12.9, fr. II, de 2008](https://www.dof.gob.mx/nota_detalle.php?codigo=5035582&fecha=27/05/2008).
+- **[SUPUESTO] 2009 a 2011:** se usa el mismo 1.13%. Las misceláneas de esos años se revisaron y no traen la tasa.
 
 ## Por año (tasa de prórroga de la LIF)
 
@@ -84,3 +85,11 @@ Estas tasas de mora mandan sobre la anual. **[SUPUESTO]** cada mes de mora toma 
 | 2005-12 | 0.75% | 1.13% | 2005-12-09 | [nota](https://www.dof.gob.mx/nota_detalle.php?codigo=2101608&fecha=09/12/2005) |
 
 No constituye opinión legal ni asesoría fiscal; valida las tasas con el SAT o con el texto oficial de cada Ley de Ingresos.
+
+## Fecha de publicación del INPC
+
+El art. 17-A del CFF pide el último índice publicado el día del pago, así que cada índice necesita su fecha. Desde agosto de 2018 viene en la serie de indicadores-mx. De enero de 2003 a julio de 2018 está en [`src/data/inpc-dof.json`](../src/data/inpc-dof.json): fecha y código de las 187 notas del DOF, leídos en el índice diario de sidof.segob.gob.mx y cotejados con el valor de cada mes. Todas caen en los primeros diez días del mes siguiente (art. 20, segundo párrafo). El INPC de agosto de 2018 se publicó el 10-09-2018 con una nota que el INEGI aclaró al día siguiente ([DOF 11-09-2018](https://dof.gob.mx/nota_detalle.php?codigo=5537585&fecha=11/09/2018)); el valor incluido es el aclarado.
+
+## Salario mínimo de 2027
+
+$348.12 general y $462.91 en la Zona Libre de la Frontera Norte, desde el 01-01-2027 (resolución de la CONASAMI, [DOF 21-12-2026](https://dof.gob.mx/nota_detalle.php?codigo=5808309&fecha=21/12/2026)). Se leyó en el DOF y se agregó a la copia incluida antes de que indicadores-mx lo trajera. La UMA de 2027 aún no se publica: a partir del 01-02-2027 la calculadora marca [BRECHA DE DATO].

@@ -73,7 +73,8 @@ r.actualizacion.formatted;   // '$710.00'
 r.recargos?.meses;           // 22
 r.recargos?.tasaTotal;       // '38.94'   (11 meses × 1.47% de 2025 + 11 × 2.07% de 2026)
 r.recargos?.importe?.formatted; // '$4,170.47'
-r.totalAPagar.formatted;     // '$14,880.00' (ajuste al peso del art. 20)
+r.totalAPagar?.formatted;    // '$14,880.00' (ajuste al peso del art. 20)
+r.lecturas;                  // otras lecturas de la ley y el total que daría cada una
 r.avisos;                    // avisos en español e inglés, por ejemplo si el INPC aún no se publica
 
 // 2. Interés legal (CCF 2395 / CCo 362)
@@ -85,7 +86,7 @@ convertirMulta({ cantidad: '100', unidad: 'uma', fecha: '2026-03-10' }).pesos.fo
 convertirMulta({ cantidad: '30', unidad: 'auto', fecha: '2010-05-05' }).pesos.formatted; // '$1,723.80' (área A)
 ```
 
-Todo está tipado (`ActualizacionResult`, `InteresResult`, `MultaResult`, `Notice`). Una captura inválida lanza `CalculationInputError` con el mensaje en `es` y `en`.
+Si falta la tasa de recargos de un año, `total` y `totalAPagar` son `null`: nunca se da un total sin los recargos. Todo está tipado (`ActualizacionResult`, `InteresResult`, `MultaResult`, `Notice`). Una captura inválida lanza `CalculationInputError` con el mensaje en `es` y `en`.
 
 <details>
 <summary>Opciones de cada función</summary>
@@ -115,7 +116,7 @@ npm run dev        # http://localhost:5173
 npm run build:web  # sitio estático en web-dist/
 ```
 
-Al abrir, la página pide a la API de indicadores-mx la versión más reciente de las series; si no hay conexión usa la copia incluida y lo dice. La URL guarda el cálculo (`?c=act&monto=10000&venc=2025-02-17&pago=2026-12-14`) para compartirlo sin datos personales. "Imprimir o PDF" incluye el detalle mes por mes de los recargos.
+Al abrir, la página pide a la API de indicadores-mx la versión más reciente de las series; por cada serie usa la que tenga el dato más reciente, sin mezclarlas, y dice cuáles son en vivo y cuáles de la copia incluida, con la fecha del DOF hasta la que llega. Sin conexión usa la copia. El service worker guarda la aplicación, no las respuestas de la API. Los montos se escriben con punto decimal y coma sólo para los miles; "10,5" o "1.234,56" se rechazan con un mensaje. La URL guarda el cálculo (`?c=act&monto=10000&venc=2025-02-17&pago=2026-12-14`) para compartirlo sin datos personales. "Imprimir o PDF" incluye el detalle mes por mes de los recargos.
 
 ## Ejemplos resueltos a mano
 
@@ -136,7 +137,7 @@ Cada caso está en las pruebas ([`test/`](test)) con la aritmética en comentari
 | Total | $10,710.00 + $4,170.47 | $14,880.47 |
 | Para pago (art. 20) | 47 centavos bajan al peso | $14,880 |
 
-Otros casos en las pruebas: el cambio de tasa de 2017 a 2018 (1.13% a 1.47%) a mitad del periodo; un pago de 2003 con las tasas mensuales que publicaba la SHCP; un INPC anterior a agosto de 2018; el pago tardío dentro del mismo mes (factor 1, un mes de recargos); un factor menor a 1 (abril de 2020); un INPC aún no publicado; el tope de cinco años y su excepción del art. 67.
+Otros casos en las pruebas: el cambio de tasa de 2017 a 2018 (1.13% a 1.47%) a mitad del periodo; un pago de 2003 con las tasas mensuales que publicaba la SHCP; un INPC anterior a agosto de 2018; el pago tardío dentro del mismo mes (factor 1, un mes de recargos); un factor menor a 1 (abril de 2020); un INPC aún no publicado, o publicado después del día del pago; el tope de cinco años y su excepción del art. 67.
 
 **Interés legal.** $100,000 de una deuda civil vencida el 2025-01-15, hasta el 2025-07-15: 181 días; 100,000 × 9% × 181 ÷ 365 = **$4,463.01**. Mercantil: $250,000 del 2024-03-01 al 2025-03-01, 365 días al 6% = **$15,000.00** (con base 360: $15,208.33).
 
@@ -146,10 +147,10 @@ Otros casos en las pruebas: el cambio de tasa de 2017 a 2018 (1.13% a 1.47%) a m
 
 | Cálculo | Fórmula | Fundamento |
 |---|---|---|
-| Factor de actualización | INPC del mes anterior al más reciente ÷ INPC del mes anterior al más antiguo; hasta el diezmilésimo; si es menor a 1, es 1; sin fracciones de mes; si el INPC requerido no se ha publicado, el último publicado | CFF art. 17-A, párrafos primero, segundo, quinto y último |
+| Factor de actualización | INPC del mes anterior al más reciente ÷ INPC del mes anterior al más antiguo; hasta el diezmilésimo; si es menor a 1, es 1; sin fracciones de mes; si el INPC requerido no se había publicado en el DOF el día del pago, el último publicado; si vence y se paga en el mismo mes, 1 | CFF arts. 17-A, párrafos primero, segundo, quinto y último, y 20, segundo párrafo |
 | Periodo de actualización en mora | desde el mes en que debió pagarse hasta el mes en que se paga | CFF art. 21, primer párrafo |
 | Recargos | contribución actualizada × suma de las tasas mensuales de cada mes o fracción de mora; tasa = la de la LIF más 50%, a la centésima | CFF art. 21, párrafos primero, segundo y quinto; LIF de cada año |
-| Ajuste para pago | 1 a 50 centavos bajan al peso, 51 a 99 suben | CFF art. 20, párrafo noveno |
+| Ajuste para pago | 1 a 50 centavos bajan al peso, 51 a 99 suben | CFF art. 20, décimo párrafo |
 | Interés legal civil | capital × 9% × días ÷ 365 | CCF art. 2395 |
 | Interés legal mercantil | capital × 6% × días ÷ 365, desde el día siguiente al vencimiento | CCo art. 362 |
 | Multa en UMA | cantidad × UMA diaria vigente en la fecha | CPEUM art. 26, apartado B; Ley para Determinar el Valor de la UMA; Decreto de desindexación (DOF 27-01-2016), transitorios |
@@ -161,32 +162,35 @@ Los textos de los artículos se tomaron de [leyes-mx](https://github.com/BEG-lag
 
 ## Interpretaciones por omisión que hay que validar
 
-La ley no resuelve todo. Estas son las lecturas que la herramienta hace sin preguntar; un abogado debe validarlas para cada caso:
+La ley no resuelve todo. Estas son las lecturas que la herramienta hace sin preguntar; un abogado debe validarlas para cada caso. La página muestra un resumen junto al resultado y, cuando otra lectura cambia el total, dice cuánto daría (`lecturas`):
 
-1. **[SUPUESTO] Conteo de meses de recargos.** Un mes de mora se cierra el mismo día del mes siguiente (vence el 17 de enero, pagar el 17 de febrero es un mes; el 18, dos). Si el día no existe, cuenta el último del mes.
+1. **[SUPUESTO] Conteo de meses de recargos.** Un mes de mora se cierra el mismo día del mes siguiente (vence el 17 de enero, pagar el 17 de febrero es un mes; el 18, dos). Si el día no existe, cuenta el último del mes. Otra lectura: el primer día hábil del mes siguiente (art. 12, cuarto párrafo, del CFF); del 2025-01-31 al 2025-03-01 da un mes en vez de dos, y se avisa.
 2. **[SUPUESTO] Año de la tasa.** Cada mes de mora toma la tasa de la LIF del año en que empieza ese mes (el día siguiente al vencimiento o a su aniversario mensual). Otra lectura asignaría la tasa por los meses calendario del periodo de actualización; sólo cambia el resultado cuando la tasa cambió entre años, como en 2018 (1.13% a 1.47%) y en 2026 (1.47% a 2.07%). De 2003 a 2005 cada mes de mora toma la tasa que la SHCP publicó para el mes calendario en que empieza.
-3. **[SUPUESTO] Redondeo de 2006 a 2011.** 0.75% × 1.5 = 1.125%; la regla de redondeo a la centésima entró al CFF en 2012. Se usa 1.13%, como la práctica, sin haber encontrado la disposición que lo fije para esos años.
+3. **[SUPUESTO] Redondeo de 2009 a 2011.** 0.75% × 1.5 = 1.125%; la regla de redondeo a la centésima entró al CFF en 2012. De 2006 a 2008 la Resolución Miscelánea Fiscal fijó 1.13% (reglas 11.13, 11.12 y I.12.9). De 2009 a 2011 no la trae y se usa el mismo 1.13%.
 4. **[SUPUESTO] Truncar y no redondear el factor.** "Hasta el diezmilésimo" se lee como truncar al cuarto decimal, que es la práctica del SAT.
 5. **[SUPUESTO] Base de los recargos.** Se aplican a la contribución actualizada redondeada al centavo.
-6. **[SUPUESTO] INPC anterior a agosto de 2018.** Se usa la serie que el INEGI reexpresó en base 2018. El factor puede diferir en el cuarto decimal del que se calculaba entonces con la base vigente.
+6. **[SUPUESTO] INPC anterior a agosto de 2018.** Se usa la serie que el INEGI reexpresó en base 2018. El factor puede diferir en el cuarto decimal del que se calculaba entonces con la base vigente. El DOF también publicó esa serie histórica en base 2018 (nota 5538666).
 7. **[SUPUESTO] Tope de cinco años.** Se aplica por omisión; quítalo en los casos del art. 67 del CFF.
-8. **[SUPUESTO] Interés legal con base 365 y días naturales,** desde el día siguiente al vencimiento y hasta el día final incluido. Hay criterios que usan año comercial de 360 días: es una opción.
+8. **[SUPUESTO] Interés legal con base 365 y días naturales,** desde el día siguiente al vencimiento y hasta el día final incluido. Hay criterios que usan año comercial de 360 días: es una opción. En un periodo con 29 de febrero el interés rebasa un poco la tasa anual; se avisa cuánto sería sin ese día.
 9. **[SUPUESTO] El interés legal es simple,** sin capitalización (art. 363 CCo y art. 2397 CCF limitan el anatocismo).
-10. **[SUPUESTO] "Salario mínimo general" antes del 1 de octubre de 2015 es el del área A** (la del Distrito Federal). El área C después del 27 de noviembre de 2012 se trata como área B.
+10. **[SUPUESTO] "Salario mínimo general" antes del 1 de octubre de 2015 es el del área A** (la del Distrito Federal). El 27 de noviembre de 2012 la antigua área B (Guadalajara y Monterrey, entre otros) pasó al área A y la antigua área C se renombró B (DOF 26-11-2012): si eliges B entre esa fecha y septiembre de 2015, la calculadora lo advierte.
 11. **[SUPUESTO] La UMA rige desde el 28 de enero de 2016,** día en que entró en vigor el Decreto de desindexación, con el valor del salario mínimo general de ese día ($73.04).
 12. **[SUPUESTO] Fecha del valor de la multa.** El usuario elige la fecha (infracción, resolución o pago); qué fecha manda depende de la norma de cada multa.
-13. **Fuera de alcance:** el plazo que se corre por día inhábil (art. 12 CFF), recargos por prórroga o pago a plazos (art. 66 CFF), aprovechamientos con reglas propias y contribuciones locales.
+13. **[SUPUESTO] INPC publicado.** El art. 17-A habla del último índice "publicado por" el INEGI; el art. 20 dice que se publica en el DOF en los primeros diez días del mes siguiente. Se usa el que el DOF ya había publicado el día del pago y se muestra su fecha. Si el INEGI lo difundió antes en su sitio, el resultado con ese índice aparece como otra lectura.
+14. **[SUPUESTO] Vencimiento en viernes o día inhábil.** El plazo se prorroga al siguiente día hábil (art. 12, quinto párrafo, del CFF; el viernes, si se paga en banco autorizado). La fecha capturada no se mueve: se avisa y se muestra el resultado con la prórroga. Sólo conoce los días del art. 12, con su texto vigente, no los cierres de bancos u oficinas por otra causa.
+15. **[SUPUESTO] Deuda civil sin plazo.** El interés corre desde 30 días después de la interpelación (arts. 2080 y 2105 del CCF); esa fecha la captura el usuario.
+16. **Fuera de alcance:** recargos por prórroga o pago a plazos (art. 66 CFF), aprovechamientos con reglas propias y contribuciones locales.
 
 ## Datos oficiales
 
-**INPC, UMA y salario mínimo.** Vienen de la API estática de [indicadores-mx](https://beg-lag.github.io/indicadores-mx/) (`v1/{serie}/all.json`). La biblioteca incluye una copia en [`src/data/snapshot/`](src/data/snapshot) que un flujo programado ([`update-data.yml`](.github/workflows/update-data.yml)) renueva cada mes cuando el INEGI publica el INPC; la página web además pide la versión en vivo al abrir. El INPC cubre desde enero de 2003, la UMA desde 2016 y el salario mínimo desde 1993.
+**INPC, UMA y salario mínimo.** Vienen de la API estática de [indicadores-mx](https://beg-lag.github.io/indicadores-mx/) (`v1/{serie}/all.json`). La biblioteca incluye una copia en [`src/data/snapshot/`](src/data/snapshot) que un flujo programado ([`update-data.yml`](.github/workflows/update-data.yml)) renueva cada mes cuando el INEGI publica el INPC; la página web además pide la versión en vivo al abrir. Si la copia ya trae un valor que la API aún no tiene, gana la copia hasta que la API lo alcance. Ningún valor se extiende más allá de su vigencia: la UMA termina el 31 de enero siguiente y el salario mínimo el 31 de diciembre; después es **[BRECHA DE DATO]**. El INPC cubre desde enero de 2003, la UMA desde 2016 y el salario mínimo desde 1993.
 
 **Tasas de recargos.** [`src/data/recargos-lif.json`](src/data/recargos-lif.json) trae, por año, la tasa mensual de prórroga que fija la Ley de Ingresos de la Federación, el artículo, la fecha de publicación en el DOF, la liga y si se cotejó con el texto oficial. La tasa de mora se calcula de ahí (más 50%, a la centésima): 1.13% de 2004 a 2017, 1.47% de 2018 a 2025 y 2.07% en 2026 y 2027 (la LIF 2026 subió la base de 0.98% a 1.38% y la pasó al art. 11). De 2003 a 2005 trae además las 36 tasas mensuales que publicó la SHCP. Las 25 leyes y los 36 avisos se cotejaron con su texto oficial. La tabla legible con sus fuentes está en [`docs/fuentes.md`](docs/fuentes.md). Para 2028 en adelante, o si el periodo cae fuera de la tabla, la calculadora marca **[BRECHA DE DATO]** y pide la tasa.
 
 ## Limitaciones
 
 - No determina si la contribución se debe ni su monto histórico: parte de él.
-- No corre el vencimiento por días inhábiles ni aplica facilidades administrativas, condonaciones o reducciones.
+- Avisa del vencimiento en viernes o día inhábil, pero no lo mueve, y no aplica facilidades administrativas, condonaciones o reducciones.
 - Las multas sólo se convierten a pesos: no se calcula su monto mínimo o máximo ni su actualización (art. 70 CFF).
 - El interés convencional y el control de usura quedan fuera; sólo el legal.
 - Los códigos civiles de los estados pueden fijar otra tasa legal; aquí sólo el federal.
