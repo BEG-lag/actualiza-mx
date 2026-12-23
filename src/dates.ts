@@ -133,9 +133,17 @@ function nthMonday(year: number, month: number, n: number): string {
 }
 
 /**
- * Non-business day under CFF art. 12, first paragraph (text in force):
- * Saturdays, Sundays and the holidays it lists. It does not know the days the
- * tax offices or the banks close for other reasons.
+ * First day the Monday holidays apply. Until then art. 12 listed February 5,
+ * March 21 and November 20 themselves. Decree published in the DOF on
+ * 2006-06-28, in force the next day (its only general transitory article):
+ * https://www.diputados.gob.mx/LeyesBiblio/ref/cff/CFF_ref35_28jun06.pdf
+ */
+const LUNES_FESTIVOS = '2006-06-29';
+
+/**
+ * Non-business day under CFF art. 12, first paragraph: Saturdays, Sundays and
+ * the holidays it listed on that date. It does not know the days the tax
+ * offices or the banks close for other reasons.
  */
 export function esInhabilCff(date: string): boolean {
   const w = weekday(date);
@@ -146,6 +154,7 @@ export function esInhabilCff(date: string): boolean {
   // December 1 every six years, for the change of president, up to 2018: the
   // 2024 one was on October 1, a day the article does not list.
   if (md === '12-01' && year <= 2018 && (2018 - year) % 6 === 0) return true;
+  if (date < LUNES_FESTIVOS) return ['02-05', '03-21', '11-20'].includes(md);
   if (month === 2) return date === nthMonday(year, 2, 1);
   if (month === 3 || month === 11) return date === nthMonday(year, month, 3);
   return false;

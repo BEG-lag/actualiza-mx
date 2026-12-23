@@ -97,6 +97,17 @@ export function calcularInteresLegal(input: InteresInput): InteresResult {
       ),
     );
   }
+  if (baseDias === 360 && dias > 0) {
+    const con365 = money(interes.mul(Rational.of(360, 365)));
+    avisos.push(
+      notice(
+        'base-360',
+        'warning',
+        `[SUPUESTO] Elegiste contar los días naturales sobre un año de 360: un año completo causa más del ${legal.anual}% anual. Sobre 365 el interés sería ${con365.formatted}. ${legal.fundamento}, fija la tasa por año y no dice con qué base repartirla en días${input.tipo === 'civil' ? '; el art. 2117 limita los daños por falta de pago al interés legal, salvo convenio en contrario' : ''}. Valida qué base procede en tu caso.`,
+        `[ASSUMPTION] You chose to count calendar days over a 360-day year: a full year accrues more than ${legal.anual}% a year. Over 365 the interest would be ${con365.formatted}. ${legal.fundamentoEn}, sets the rate by year and does not say on what base to spread it over days${input.tipo === 'civil' ? '; art. 2117 caps damages for non-payment at the legal interest, unless otherwise agreed' : ''}. Check which base applies to your case.`,
+      ),
+    );
+  }
   const bisiestos = baseDias === 365 && dias >= 365 ? contarBisiestos(input.desde, input.hasta) : 0;
   if (bisiestos > 0) {
     const sin = money(interes.mul(Rational.of(dias - bisiestos)).div(Rational.of(dias)));

@@ -94,7 +94,14 @@ export interface IndiceUsado {
 
 /** Another reading of the law that changes the total. Reported, never applied. */
 export interface Lectura {
-  readonly codigo: 'inpc-inegi' | 'inpc-anterior' | 'vencimiento-habil' | 'anio-tasa' | 'mes-sin-dia';
+  readonly codigo:
+    | 'inpc-inegi'
+    | 'inpc-anterior'
+    | 'sin-mes-completo'
+    | 'vencimiento-habil'
+    | 'anio-tasa'
+    | 'redondeo-2009-2011'
+    | 'mes-sin-dia';
   readonly es: string;
   readonly en: string;
   readonly factor: string;
@@ -205,9 +212,11 @@ interface Criterio {
   readonly tasaPor: 'inicio' | 'termino';
   /** Close of a month without the due day: its last day (default) or the next month's first business day. */
   readonly mesSinDia: 'ultimo-dia' | 'art-12';
+  /** Rate of 2009 to 2011: 1.13%, or 1.125% as it comes out of adding 50% to 0.75%. */
+  readonly redondeo2009a2011: boolean;
 }
 
-const POR_OMISION: Criterio = { tasaPor: 'inicio', mesSinDia: 'ultimo-dia' };
+const POR_OMISION: Criterio = { tasaPor: 'inicio', mesSinDia: 'ultimo-dia', redondeo2009a2011: true };
 
 /** End of the n-th month of mora. */
 function cierreDelMes(vencimiento: string, n: number, mesSinDia: Criterio['mesSinDia']): string {
@@ -219,6 +228,13 @@ function cierreDelMes(vencimiento: string, n: number, mesSinDia: Criterio['mesSi
   }
   return addMonths(vencimiento, n);
 }
+
+/**
+ * Years whose LIF rate plus 50% (0.75% x 1.5 = 1.125%) has no rule on how to
+ * round: art. 21 has one since 2012, and the Resolución Miscelánea Fiscal set
+ * 1.13% from 2006 to 2008 (see docs/fuentes.md).
+ */
+const SIN_REGLA_DE_REDONDEO: ReadonlySet<number> = new Set([2009, 2010, 2011]);
 
 function contarMeses(vencimiento: string, fechaPago: string, mesSinDia: Criterio['mesSinDia']): number {
   if (fechaPago <= vencimiento) return 0;
@@ -302,6 +318,10 @@ function indiceReciente(
     );
     return { usado, otro: previo ? { codigo: 'inpc-anterior', indice: indiceUsado(mes, previo) } : null };
   }
+  // Published on the payment date itself: it counts as published, and the other reading is reported.
+  if (usado.publicado === fechaPago && previo) {
+    return { usado, otro: { codigo: 'inpc-anterior', indice: indiceUsado(mes, previo) } };
+  }
   return { usado, otro: null };
 }
 
@@ -326,7 +346,8 @@ function recargosDe(base: Money, vencimiento: string, input: ActualizacionInput,
       faltantes.add(anio);
       continue;
     }
-    total = total.add(tasa.mora);
+    const sinRedondear = !criterio.redondeo2009a2011 && tasa.origen === 'tabla' && SIN_REGLA_DE_REDONDEO.has(anio);
+    total = total.add(sinRedondear && tasa.lif ? tasa.lif.mul(Rational.of(3, 2)) : tasa.mora);
     detalle.push({
       numero: i,
       desde,
@@ -341,7 +362,7 @@ function recargosDe(base: Money, vencimiento: string, input: ActualizacionInput,
     mesesTranscurridos: transcurridos,
     meses,
     detalle,
-    tasaTotal: total.toFixed(2),
+    tasaTotal: total.toFixed(total.sub(total.round(2)).isZero() ? 2 : 3),
     importe: faltantes.size > 0 ? null : money(moneyToRational(base).mul(total).div(Rational.of(100))),
     faltantes: [...faltantes].sort((a, b) => a - b),
   };
@@ -479,7 +500,31 @@ export function calcularActualizacion(input: ActualizacionInput): ActualizacionR
   }
 
   const r = totales(monto, factor, fechaVencimiento, input);
-  if (r.recargos) avisosDeRecargos(r.recargos, avisos);
+  if (r.recargos) {
+    avisosDeRecargos(r.recargos, avisos);
+    if (input.topeMesesRecargos === null && r.recargos.mesesTranscurridos > 60) {
+      const conTope = totales(monto, factor, fechaVencimiento, { ...input, topeMesesRecargos: 60 }).total?.formatted;
+      avisos.push(
+        notice(
+          'sin-tope',
+          'warning',
+          `Se quitó el tope de cinco años y se cuentan ${r.recargos.meses} meses de recargos. Eso sólo procede en los casos del art. 67 del CFF y mientras no se extingan las facultades de la autoridad (art. 21, segundo párrafo). ${conTope === undefined ? '' : `Con el tope, el total sería ${conTope}. `}Valida si tu caso es uno de ellos.`,
+          `The five-year cap was removed and ${r.recargos.meses} months of surcharges are counted. That applies only in the cases of CFF art. 67 and while the authority's powers have not lapsed (art. 21, second paragraph). ${conTope === undefined ? '' : `With the cap, the total would be ${conTope}. `}Check whether your case is one of them.`,
+        ),
+      );
+    }
+    if (input.tasaFaltantes !== undefined && !r.recargos.detalle.some((m) => m.origen === 'manual')) {
+      const tasa = `${q(input.tasaFaltantes).toDecimalString(4)}%`;
+      avisos.push(
+        notice(
+          'tasa-manual-sin-uso',
+          'info',
+          `La tasa manual (${tasa}) no se usó: todos los meses del periodo tienen tasa oficial en la tabla, y ésa manda.`,
+          `The manual rate (${tasa}) was not used: every month of the period has an official rate in the table, and that one governs.`,
+        ),
+      );
+    }
+  }
 
   const lecturas: Lectura[] = [];
   /** Keeps a reading only if it can be computed and changes the total. */
@@ -506,6 +551,13 @@ export function calcularActualizacion(input: ActualizacionInput): ActualizacionR
         `Con el INPC de ${indice.mes}, si el INEGI ya lo había difundido en su sitio el día del pago y se considera que eso basta: el art. 17-A dice "publicado por" el INEGI, sin mencionar el DOF. Los datos no traen la fecha de esa difusión [BRECHA DE DATO].`,
         `With the INPC for ${indice.mes}, if INEGI had already posted it on its site on the payment date and that is held to be enough: art. 17-A says "published by" INEGI and does not mention the DOF. The data does not include the date of that posting [DATA GAP].`,
       );
+    } else if (reciente.usado.publicado !== null) {
+      lectura(
+        codigo,
+        otro,
+        `Con el INPC de ${indice.mes}, si se exige que el índice se hubiera publicado antes del día del pago. El de ${reciente.usado.mes} salió en el DOF ese mismo día (${fechaPago}) y se cuenta como publicado [SUPUESTO] (art. 17-A, segundo párrafo, del CFF).`,
+        `With the INPC for ${indice.mes}, if the index had to be published before the payment date. The one for ${reciente.usado.mes} came out in the DOF that same day (${fechaPago}) and counts as published [ASSUMPTION] (CFF art. 17-A, second paragraph).`,
+      );
     } else {
       lectura(
         codigo,
@@ -514,6 +566,14 @@ export function calcularActualizacion(input: ActualizacionInput): ActualizacionR
         `With the INPC for ${indice.mes}, if the next month's was not yet published on the payment date (CFF art. 17-A, second paragraph).`,
       );
     }
+  }
+  if (!mismoMes && fechaPago < addMonths(fechaVencimiento, 1)) {
+    lectura(
+      'sin-mes-completo',
+      totales(monto, Rational.ONE, fechaVencimiento, input),
+      'Sin actualización, porque entre el vencimiento y el pago no pasó un mes completo: el art. 17-A, primer párrafo, del CFF dice que las contribuciones "no se actualizarán por fracciones de mes". La calculadora actualiza porque el art. 21 cuenta desde el mes en que debió pagarse y el mes de calendario cambió.',
+      'With no adjustment, because less than a full month went by between the due date and the payment: CFF art. 17-A, first paragraph, says contributions are not adjusted for fractions of a month. The calculator adjusts because art. 21 counts from the month the payment was due and the calendar month changed.',
+    );
   }
   if (habil !== null) {
     const enPlazo = fechaPago <= habil;
@@ -533,11 +593,19 @@ export function calcularActualizacion(input: ActualizacionInput): ActualizacionR
       );
     }
   }
+  // From 2003 to 2005 the SHCP published a rate for each calendar month; since then the rate changes with the year.
+  const mensual = r.recargos?.detalle.some((m) => m.origen === 'mensual') ?? false;
   lectura(
     'anio-tasa',
     totales(monto, factor, fechaVencimiento, input, { ...POR_OMISION, tasaPor: 'termino' }),
-    'Si cada mes de mora toma la tasa vigente cuando termina, no cuando empieza. El art. 21 del CFF no dice cuál rige en un mes que cruza de un año a otro.',
-    'If each month of mora takes the rate in force when it ends, not when it starts. CFF art. 21 does not say which one governs a month that runs from one year into the next.',
+    `Si cada mes de mora toma la tasa vigente cuando termina, no cuando empieza. ${mensual ? 'De 2003 a 2005 la SHCP publicó una tasa para cada mes de calendario, y ni la ley ni los avisos dicen cuál rige en un mes de mora que toca dos.' : 'El art. 21 del CFF no dice cuál rige en un mes que cruza de un año a otro.'}`,
+    `If each month of mora takes the rate in force when it ends, not when it starts. ${mensual ? 'From 2003 to 2005 the SHCP published a rate for each calendar month, and neither the law nor the notices say which one governs a month of mora that touches two.' : 'CFF art. 21 does not say which one governs a month that runs from one year into the next.'}`,
+  );
+  lectura(
+    'redondeo-2009-2011',
+    totales(monto, factor, fechaVencimiento, input, { ...POR_OMISION, redondeo2009a2011: false }),
+    'Con 1.125% en los meses de 2009 a 2011. El 1.13% que se usa es [SUPUESTO]: resulta de redondear 0.75% más 50%, pero la regla de redondeo entró al art. 21 del CFF en 2012 y no se encontró disposición que lo fijara para esos años.',
+    'With 1.125% in the months of 2009 to 2011. The 1.13% used is an [ASSUMPTION]: it comes from rounding 0.75% plus 50%, but the rounding rule entered CFF art. 21 in 2012 and no rule setting it for those years was found.',
   );
   lectura(
     'mes-sin-dia',

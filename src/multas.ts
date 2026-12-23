@@ -135,6 +135,16 @@ export function convertirMulta(input: MultaInput): MultaResult {
       );
     }
     serie = 'uma-diaria';
+    if (input.zona !== undefined && input.zona !== 'general') {
+      avisos.push(
+        notice(
+          'zona-no-aplica',
+          'info',
+          'La zona elegida no se usó: la UMA tiene un solo valor en todo el país. Las zonas son sólo del salario mínimo.',
+          'The zone you chose was not used: the UMA has a single value nationwide. Zones apply only to the minimum wage.',
+        ),
+      );
+    }
   } else {
     serie = zoneSeries(input.zona ?? 'general', input.fecha, avisos);
     if (input.fecha >= INICIO_UMA) {
