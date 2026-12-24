@@ -123,6 +123,9 @@ const ES = {
   'disclaimer.title': 'Aviso',
   'disclaimer.body':
     'Esta calculadora es una herramienta informativa. No constituye opinión legal ni asesoría fiscal. Verifica los valores oficiales y la norma aplicable a tu caso con la autoridad competente o con un profesional.',
+  'review.body': 'Lo marcado [SUPUESTO] es la lectura de esta herramienta y todavía no lo revisa un abogado. Si ves un error, ',
+  'review.link': 'repórtalo en GitHub',
+  'review.tail': ' (es público y pide cuenta), sin poner tus datos personales.',
   'footer.sources': 'Fuentes',
   'footer.cff': 'Código Fiscal de la Federación, reforma DOF',
   'footer.ccf': 'Código Civil Federal, reforma DOF',
@@ -262,6 +265,9 @@ const EN: Record<UiKey, string> = {
   'disclaimer.title': 'Disclaimer',
   'disclaimer.body':
     'This calculator is an informational tool. It is not legal advice or tax advice. Check the official values and the rule that applies to your case with the competent authority or a professional.',
+  'review.body': 'Anything marked [ASSUMPTION] is this tool’s own reading and no lawyer has reviewed it yet. If you see an error, ',
+  'review.link': 'report it on GitHub',
+  'review.tail': ' (public, and you need an account) without including your personal data.',
   'footer.sources': 'Sources',
   'footer.cff': 'Federal Tax Code, amended DOF',
   'footer.ccf': 'Federal Civil Code, amended DOF',

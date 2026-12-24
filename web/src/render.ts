@@ -15,6 +15,19 @@ import { supuestos } from './supuestos.ts';
 
 type Child = Node | string | null | false | undefined;
 
+/** What the marks mean and where to report an error. */
+const ISSUES_URL = 'https://github.com/BEG-lag/actualiza-mx/issues/new';
+
+function reviewLine(locale: Locale): HTMLElement {
+  return h(
+    'p',
+    { class: 'review-line' },
+    t(locale, 'review.body'),
+    h('a', { href: ISSUES_URL, target: '_blank', rel: 'noopener noreferrer' }, t(locale, 'review.link')),
+    t(locale, 'review.tail'),
+  );
+}
+
 /** Minimal DOM builder. Text always goes through text nodes (no innerHTML). */
 export function h(tag: string, attrs: Record<string, string> = {}, ...children: Child[]): HTMLElement {
   const el = document.createElement(tag);
@@ -170,7 +183,7 @@ function tail(tab: Tab, locale: Locale, baseDias?: 365 | 360): HTMLElement[] {
       h('button', { type: 'button', class: 'btn primary', 'data-action': 'copy' }, t(locale, 'actions.copy')),
       h('button', { type: 'button', class: 'btn', 'data-action': 'print' }, t(locale, 'actions.print')),
     ),
-    h('aside', { class: 'disclaimer' }, h('strong', {}, `${t(locale, 'disclaimer.title')}. `), t(locale, 'disclaimer.body')),
+    h('aside', { class: 'disclaimer' }, h('strong', {}, `${t(locale, 'disclaimer.title')}. `), t(locale, 'disclaimer.body'), reviewLine(locale)),
   ];
 }
 
