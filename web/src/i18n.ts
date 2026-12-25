@@ -1,10 +1,16 @@
 import type { Locale } from '../../src/index.ts';
 
 const ES = {
-  'meta.title': 'Actualización, recargos, interés legal y multas en UMA · actualiza-mx',
+  'meta.title': 'Actualización, recargos, interés legal y multas en UMA · Con Criterio',
   'meta.description':
     'Calcula la actualización y los recargos de contribuciones federales (arts. 17-A y 21 del CFF), el interés legal civil y mercantil y el valor en pesos de multas en UMA o salario mínimo. Con datos oficiales del INEGI y del DOF.',
   'nav.skip': 'Saltar al resultado',
+  'menu.label': 'Con Criterio',
+  'menu.tools': 'Herramientas',
+  'menu.guides': 'Guías',
+  'menu.about': 'Acerca',
+  'footer.portfolio': 'Su portafolio:',
+  'footer.notice': 'Aviso de privacidad',
   'nav.source': 'Código',
   'lang.switch': 'English',
   'lang.label': 'Cambiar idioma',
@@ -137,16 +143,22 @@ const ES = {
   'footer.license': 'Código abierto bajo licencia MIT.',
   'footer.privacy':
     'Sin cookies ni analítica. Lo que capturas queda en la dirección de la página después de #, la parte que el navegador no envía al servidor; quien reciba la liga sí lo ve.',
-  'footer.cc': '¿Eres abogado? Con Criterio trae esto y más para tu práctica:',
+  'footer.cc': 'Con Criterio no es una fuente oficial: cada dato dice de dónde sale. Es el nombre comercial de Benjamín Esponda García.',
 } as const;
 
 export type UiKey = keyof typeof ES;
 
 const EN: Record<UiKey, string> = {
-  'meta.title': 'Inflation adjustment, surcharges, legal interest and fines in UMA · actualiza-mx',
+  'meta.title': 'Inflation adjustment, surcharges, legal interest and fines in UMA · Con Criterio',
   'meta.description':
     'Computes the inflation adjustment and surcharges on late Mexican federal taxes (CFF arts. 17-A and 21), civil and commercial legal interest, and the peso value of fines in UMA or minimum wages. With official data from INEGI and the DOF.',
   'nav.skip': 'Skip to result',
+  'menu.label': 'Con Criterio',
+  'menu.tools': 'Tools',
+  'menu.guides': 'Guides',
+  'menu.about': 'About',
+  'footer.portfolio': 'Portfolio:',
+  'footer.notice': 'Privacy notice (in Spanish)',
   'nav.source': 'Source',
   'lang.switch': 'Español',
   'lang.label': 'Change language',
@@ -279,7 +291,7 @@ const EN: Record<UiKey, string> = {
   'footer.license': 'Open source under the MIT license.',
   'footer.privacy':
     'No cookies, no analytics. What you enter stays in the page address after #, the part the browser does not send to the server; whoever receives the link can see it.',
-  'footer.cc': 'Are you a lawyer? Con Criterio brings this and more to your practice:',
+  'footer.cc': 'Con Criterio is not an official source: every figure says where it comes from. It is the trade name of Benjamín Esponda García.',
 };
 
 export function t(locale: Locale, key: UiKey): string {

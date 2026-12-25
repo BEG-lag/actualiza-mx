@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Actualización, recargos, interés legal y multas en UMA · actualiza-mx</title>
+    <title>Actualización, recargos, interés legal y multas en UMA · Con Criterio</title>
     <meta
       name="description"
       content="Calcula la actualización y los recargos de contribuciones federales (arts. 17-A y 21 del CFF), el interés legal civil y mercantil y el valor en pesos de multas en UMA o salario mínimo. Con datos oficiales del INEGI y del DOF. Gratis, sin registro."
     />
-    <meta name="theme-color" content="#0a0c10" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1f2a44" />
+    <meta name="color-scheme" content="light" />
     <meta property="og:title" content="actualiza-mx · Actualización, recargos, interés legal y multas" />
     <meta property="og:description" content="Cada número con su fórmula, su artículo y el valor oficial que usa." />
     <meta property="og:type" content="website" />
@@ -18,33 +18,39 @@
     <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
-    <a class="skip" href="#result" data-i18n="nav.skip">Saltar al resultado</a>
-
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="actualiza-mx">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>actualiza<span class="brand-dim">-mx</span></span>
-      </a>
-      <a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="./pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34" /><img class="pvk-iso" src="./pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24" /></a>
-      <nav class="topnav">
-        <button type="button" class="lang" id="lang" data-i18n-attr="aria-label:lang.label" aria-label="Cambiar idioma">
-          <span data-i18n="lang.switch">English</span>
-        </button>
-        <a class="ghost" href="https://github.com/BEG-lag/actualiza-mx" rel="noopener">
-          <span data-i18n="nav.source">Código</span> ↗
-        </a>
-      </nav>
+    <header class="oscuro">
+      <a class="skip" href="#result" data-i18n="nav.skip">Saltar al resultado</a>
+      <div class="topbar">
+        <a class="marca" href="https://concriterio.mx/"><img src="./concriterio-claro.svg" alt="" width="33" height="23" /><span>Con Criterio</span></a>
+        <a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="./pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34" /><img class="pvk-iso" src="./pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24" /></a>
+        <nav class="menu" data-i18n-attr="aria-label:menu.label" aria-label="Con Criterio">
+          <a href="https://concriterio.mx/#herramientas" data-i18n="menu.tools">Herramientas</a>
+          <a href="https://concriterio.mx/#guias" data-i18n="menu.guides">Guías</a>
+          <a href="https://concriterio.mx/acerca/" data-i18n="menu.about">Acerca</a>
+        </nav>
+        <nav class="topnav">
+          <button type="button" class="lang" id="lang" data-i18n-attr="aria-label:lang.label" aria-label="Cambiar idioma">
+            <span data-i18n="lang.switch">English</span>
+          </button>
+          <a class="ghost" href="https://github.com/BEG-lag/actualiza-mx" rel="noopener">
+            <span data-i18n="nav.source">Código</span> ↗
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <section class="hero">
-        <p class="kicker" data-i18n="hero.kicker">CFF arts. 17-A y 21 · CCF 2395 · CCo 362 · UMA</p>
-        <h1>
-          <span data-i18n="hero.title.a">Cuánto vale hoy,</span>
-          <em data-i18n="hero.title.b">con fundamento.</em>
-        </h1>
-        <p class="lead" data-i18n="hero.lead">Actualización y recargos de contribuciones federales que vencieron desde febrero de 2003, interés legal civil y mercantil, y multas en UMA o salario mínimo desde 1993 y hasta el último valor publicado. La UMA y el salario mínimo vienen del DOF; el INPC, de los datos abiertos del INEGI hasta julio de 2018 y del DOF desde entonces. El cálculo ocurre en tu navegador.</p>
-      </section>
+      <div class="oscuro">
+        <section class="hero">
+          <p class="herramienta"><a href="./">actualiza-mx</a></p>
+          <p class="kicker" data-i18n="hero.kicker">CFF arts. 17-A y 21 · CCF 2395 · CCo 362 · UMA</p>
+          <h1>
+            <span data-i18n="hero.title.a">Cuánto vale hoy,</span>
+            <em data-i18n="hero.title.b">con fundamento.</em>
+          </h1>
+          <p class="lead" data-i18n="hero.lead">Actualización y recargos de contribuciones federales que vencieron desde febrero de 2003, interés legal civil y mercantil, y multas en UMA o salario mínimo desde 1993 y hasta el último valor publicado. La UMA y el salario mínimo vienen del DOF; el INPC, de los datos abiertos del INEGI hasta julio de 2018 y del DOF desde entonces. El cálculo ocurre en tu navegador.</p>
+        </section>
+      </div>
 
       <div class="tabs" role="tablist" aria-label="Calculadora" data-i18n-attr="aria-label:tabs.label">
         <button type="button" role="tab" id="tab-act" aria-controls="form-act" data-tab="act" data-i18n="tab.act">Actualización y recargos</button>
@@ -200,7 +206,11 @@
           </p>
           <p class="muted" data-i18n="footer.role">Abogado corporativo en la Ciudad de México que construye con IA.</p>
           <p class="muted"><span data-i18n="footer.license">Código abierto bajo licencia MIT.</span> <span data-i18n="footer.privacy">Sin cookies ni analítica. Lo que capturas queda en la dirección de la página después de #, la parte que el navegador no envía al servidor; quien reciba la liga sí lo ve.</span></p>
-          <p class="muted"><span data-i18n="footer.cc">¿Eres abogado? Con Criterio trae esto y más para tu práctica:</span> <a href="https://concriterio.mx" rel="noopener">concriterio.mx</a></p>
+          <p class="muted"><span data-i18n="footer.portfolio">Su portafolio:</span> <a href="https://pivotek.mx" rel="noopener">PIVOTEK</a></p>
+        </div>
+        <div class="footer-cc">
+          <p class="muted"><span data-i18n="footer.cc">Con Criterio no es una fuente oficial: cada dato dice de dónde sale. Es el nombre comercial de Benjamín Esponda García.</span></p>
+          <p class="muted"><a href="https://concriterio.mx/" rel="noopener">concriterio.mx</a> · <a href="https://concriterio.mx/privacidad/" rel="noopener" data-i18n="footer.notice">Aviso de privacidad</a></p>
         </div>
       </div>
     </footer>

@@ -18,6 +18,7 @@ const SHELL = [
   './index.html',
   './favicon.svg',
   './manifest.webmanifest',
+  './concriterio-claro.svg',
   './pivotek-logotipo-naranja.svg',
   './pivotek-isotipo-naranja.svg',
 ];
